@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Renderer scratch output
+video/frames/
+video/preview/

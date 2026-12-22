@@ -1,0 +1,333 @@
+diff --git a/src/pathfinding/algorithms/aco.py b/src/pathfinding/algorithms/aco.py
+index 8872b30..2ec79cd 100644
+--- a/src/pathfinding/algorithms/aco.py
++++ b/src/pathfinding/algorithms/aco.py
+@@ -171,6 +171,9 @@ class AntColony(SearchAlgorithm):
+         constructions = 0
+         first_solution_iteration: int | None = None
+         iterations_done = 0
++        trace = self.trace
++        if trace is not None:
++            trace.event("start", node=start, goal=goal)
+ 
+         with Timer() as timer:
+             for iteration in range(params.max_iterations):
+@@ -198,6 +201,15 @@ class AntColony(SearchAlgorithm):
+                     self._deposit(best_path, best_cost)
+                 history.append(best_cost)
+                 iterations_done = iteration + 1
++                if trace is not None:
++                    trace.event(
++                        "iteration",
++                        iteration=iteration,
++                        best_cost=best_cost,
++                        best_path=list(best_path),
++                        evaluations=evaluations,
++                        constructions=constructions,
++                    )
+ 
+         runtime_ms = timer.elapsed_ms
+         extra = {
+@@ -209,12 +221,32 @@ class AntColony(SearchAlgorithm):
+             "history": history,
+         }
+         if not best_path:
++            if trace is not None:
++                trace.event(
++                    "finish",
++                    success=False,
++                    path=[],
++                    cost=math.inf,
++                    evaluations=evaluations,
++                    iterations=iterations_done,
++                    history=history,
++                )
+             return self.make_result(
+                 success=False,
+                 evaluations=evaluations,
+                 runtime_ms=runtime_ms,
+                 **extra,
+             )
++        if trace is not None:
++            trace.event(
++                "finish",
++                success=True,
++                path=best_path,
++                cost=best_cost,
++                evaluations=evaluations,
++                iterations=iterations_done,
++                history=history,
++            )
+         return self.make_result(
+             success=True,
+             path=best_path,
+diff --git a/src/pathfinding/algorithms/astar.py b/src/pathfinding/algorithms/astar.py
+index 3885aac..ef7d78b 100644
+--- a/src/pathfinding/algorithms/astar.py
++++ b/src/pathfinding/algorithms/astar.py
+@@ -100,6 +100,10 @@ class AStar(SearchAlgorithm):
+         open_heap: list[tuple[float, float, int, float, Point]] = [
+             (h_start, h_start, 0, 0.0, start)
+         ]
++        trace = self.trace
++        if trace is not None:
++            trace.event("start", node=start, goal=goal)
++            trace.event("push", node=start, parent=None, g=0.0, h=h_start, f=h_start)
+ 
+         success = False
+         path: list[Point] = []
+@@ -123,6 +127,15 @@ class AStar(SearchAlgorithm):
+                         cost = current_g
+                     break
+ 
++                if trace is not None:
++                    trace.event(
++                        "expand",
++                        node=node,
++                        g=current_g,
++                        h=self.h(node[0], node[1], goal),
++                        f=_f,
++                        open_size=len(open_heap),
++                    )
+                 closed.add(node)
+                 expanded += 1
+ 
+@@ -146,12 +159,30 @@ class AStar(SearchAlgorithm):
+                             open_heap,
+                             (f_value, tie, counter, tentative_g, neighbor),
+                         )
++                        if trace is not None:
++                            trace.event(
++                                "push",
++                                node=neighbor,
++                                parent=node,
++                                g=tentative_g,
++                                h=h_value,
++                                f=f_value,
++                            )
+                         counter += 1
+                         generated += 1
+ 
+                 if len(open_heap) > max_open:
+                     max_open = len(open_heap)
+ 
++        if trace is not None:
++            trace.event(
++                "finish",
++                success=success,
++                path=path,
++                cost=cost,
++                expanded=expanded,
++                generated=generated,
++            )
+         return self.make_result(
+             success=success,
+             path=path,
+diff --git a/src/pathfinding/algorithms/base.py b/src/pathfinding/algorithms/base.py
+index 654d5e5..c36698f 100644
+--- a/src/pathfinding/algorithms/base.py
++++ b/src/pathfinding/algorithms/base.py
+@@ -47,6 +47,10 @@ class SearchAlgorithm(ABC):
+ 
+     def __init__(self, *, allow_corner_cutting: bool = False) -> None:
+         self.allow_corner_cutting = allow_corner_cutting
++        #: Optional visualization/debug sink (see scripts/video).  ``None``
++        #: keeps the normal search path unchanged.  The recorder receives
++        #: ``event(kind, **payload)`` calls from the algorithms.
++        self.trace = None
+ 
+     # --------------------------------------------------------------- interface
+     @abstractmethod
+diff --git a/src/pathfinding/algorithms/jps.py b/src/pathfinding/algorithms/jps.py
+index c731cb3..8c44e68 100644
+--- a/src/pathfinding/algorithms/jps.py
++++ b/src/pathfinding/algorithms/jps.py
+@@ -111,6 +111,10 @@ class JPS(SearchAlgorithm):
+         expanded = 0
+         generated = 1
+         max_open = 1
++        trace = self.trace
++        if trace is not None:
++            trace.event("start", node=start, goal=goal)
++            trace.event("push", node=start, parent=None, g=0.0, h=h_start, f=h_start)
+ 
+         success = False
+         jp_path: list[Point] = []
+@@ -134,6 +138,14 @@ class JPS(SearchAlgorithm):
+                         cost = current_g
+                     break
+ 
++                if trace is not None:
++                    trace.event(
++                        "expand",
++                        node=node,
++                        g=current_g,
++                        h=self.h(node[0], node[1], goal),
++                        open_size=len(open_heap),
++                    )
+                 closed.add(node)
+                 expanded += 1
+ 
+@@ -150,6 +162,13 @@ class JPS(SearchAlgorithm):
+                     jp = self._jump(grid, node, dir_x, dir_y, goal)
+                     if jp is None or jp in closed:
+                         continue
++                    if trace is not None:
++                        trace.event(
++                            "jump",
++                            start=node,
++                            end=jp,
++                            direction=(dir_x, dir_y),
++                        )
+ 
+                     if dir_x != 0 and dir_y != 0:
+                         dist = abs(jp[0] - node[0]) * SQRT2
+@@ -168,6 +187,15 @@ class JPS(SearchAlgorithm):
+                             open_heap,
+                             (f_value, tie, counter, tentative_g, jp),
+                         )
++                        if trace is not None:
++                            trace.event(
++                                "push",
++                                node=jp,
++                                parent=node,
++                                g=tentative_g,
++                                h=h_value,
++                                f=f_value,
++                            )
+                         counter += 1
+                         generated += 1
+ 
+@@ -175,6 +203,19 @@ class JPS(SearchAlgorithm):
+                     max_open = len(open_heap)
+ 
+         full_path = self._expand_jump_path(jp_path) if success else []
++        if trace is not None:
++            trace.event(
++                "finish",
++                success=success,
++                path=full_path,
++                jump_path=jp_path,
++                cost=cost,
++                expanded=expanded,
++                generated=generated,
++                jump_points=len(jp_path),
++                jump_calls=self._jump_calls,
++                cells_scanned=self._cells_scanned,
++            )
+         return self.make_result(
+             success=success,
+             path=full_path,
+diff --git a/src/pathfinding/algorithms/theta_star.py b/src/pathfinding/algorithms/theta_star.py
+index 5d0529c..2e4500d 100644
+--- a/src/pathfinding/algorithms/theta_star.py
++++ b/src/pathfinding/algorithms/theta_star.py
+@@ -104,6 +104,17 @@ class ThetaStar(SearchAlgorithm):
+             open_heap, (self.h(start[0], start[1], goal), 0.0, counter, start)
+         )
+         counter += 1
++        trace = self.trace
++        if trace is not None:
++            trace.event("start", node=start, goal=goal)
++            trace.event(
++                "push",
++                node=start,
++                parent=start,
++                g=0.0,
++                h=self.h(start[0], start[1], goal),
++                f=self.h(start[0], start[1], goal),
++            )
+ 
+         closed: set[Point] = set()
+         expanded = 0
+@@ -123,6 +134,14 @@ class ThetaStar(SearchAlgorithm):
+                 if s == goal:
+                     break
+ 
++                if trace is not None:
++                    trace.event(
++                        "expand",
++                        node=s,
++                        g=self._g[s],
++                        h=self.h(s[0], s[1], goal),
++                        open_size=len(open_heap),
++                    )
+                 closed.add(s)
+                 expanded += 1
+ 
+@@ -138,20 +157,40 @@ class ThetaStar(SearchAlgorithm):
+ 
+                     if self.update_vertex(s, nxt):
+                         g_new = self._g[nxt]
++                        h_new = self.h(nxt[0], nxt[1], goal)
+                         heapq.heappush(
+                             open_heap,
+                             (
+-                                g_new + self.h(nxt[0], nxt[1], goal),
++                                g_new + h_new,
+                                 -g_new,
+                                 counter,
+                                 nxt,
+                             ),
+                         )
++                        if trace is not None:
++                            trace.event(
++                                "push",
++                                node=nxt,
++                                parent=self._parent[nxt],
++                                g=g_new,
++                                h=h_new,
++                                f=g_new + h_new,
++                            )
+                         counter += 1
+ 
+         runtime_ms = timer.elapsed_ms
+ 
+         if goal not in self._g:
++            if trace is not None:
++                trace.event(
++                    "finish",
++                    success=False,
++                    path=[],
++                    cost=math.inf,
++                    expanded=expanded,
++                    generated=generated,
++                    los_calls=self.los_calls,
++                )
+             return self.make_result(
+                 success=False,
+                 expanded=expanded,
+@@ -162,6 +201,16 @@ class ThetaStar(SearchAlgorithm):
+ 
+         path = self.reconstruct_path(self._parent, start, goal)
+         if not path:
++            if trace is not None:
++                trace.event(
++                    "finish",
++                    success=False,
++                    path=[],
++                    cost=math.inf,
++                    expanded=expanded,
++                    generated=generated,
++                    los_calls=self.los_calls,
++                )
+             return self.make_result(
+                 success=False,
+                 expanded=expanded,
+@@ -170,6 +219,16 @@ class ThetaStar(SearchAlgorithm):
+                 los_calls=self.los_calls,
+             )
+ 
++        if trace is not None:
++            trace.event(
++                "finish",
++                success=True,
++                path=path,
++                cost=self._g[goal],
++                expanded=expanded,
++                generated=generated,
++                los_calls=self.los_calls,
++            )
+         return self.make_result(
+             success=True,
+             path=path,

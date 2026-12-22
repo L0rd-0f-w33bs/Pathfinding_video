@@ -1,0 +1,68 @@
+{
+  "map": "16room_000.map",
+  "scenario_index": 0,
+  "start": [
+    331,
+    78
+  ],
+  "goal": [
+    291,
+    13
+  ],
+  "optimal_distance": 92.0121933,
+  "viewport": {
+    "x0": 266,
+    "y0": 4,
+    "size": 88
+  },
+  "algorithms": {
+    "astar": {
+      "success": true,
+      "cost": 92.01219330881972,
+      "expanded": 1093,
+      "evaluations": 0,
+      "iterations": null,
+      "los_calls": null,
+      "jump_points": null,
+      "cells_scanned": null,
+      "path_len": 81,
+      "events": 3254
+    },
+    "thetastar": {
+      "success": true,
+      "cost": 87.97310704994322,
+      "expanded": 1208,
+      "evaluations": 0,
+      "iterations": null,
+      "los_calls": 4608,
+      "jump_points": null,
+      "cells_scanned": null,
+      "path_len": 8,
+      "events": 2743
+    },
+    "jps": {
+      "success": true,
+      "cost": 92.01219330881976,
+      "expanded": 35,
+      "evaluations": 0,
+      "iterations": null,
+      "los_calls": null,
+      "jump_points": 15,
+      "cells_scanned": 2979,
+      "path_len": 81,
+      "events": 142
+    },
+    "aco_informed": {
+      "success": true,
+      "cost": 94.01219330881972,
+      "expanded": null,
+      "evaluations": 313,
+      "iterations": 13,
+      "los_calls": null,
+      "jump_points": null,
+      "cells_scanned": null,
+      "path_len": 83,
+      "events": 15
+    }
+  }
+}
