@@ -7,6 +7,8 @@ Toàn bộ file video/animation và tool render đã được tách khỏi repo
 ## Cấu trúc
 
 - `video/` — clip, still, trace, manifest, kịch bản và bản lời thoại theo người.
+- `video/Pathfinding_Slides.pptx` — slide thuyết trình 33 slide theo design DE261.
+- `video/Pathfinding_Slides.pdf` — bản PDF xem nhanh.
 - `scripts/video/` — script tạo trace/render đã dùng.
 - `trace_hooks.patch` — diff trace hook optional của 5 file thuật toán.
 
@@ -20,6 +22,7 @@ Toàn bộ file video/animation và tool render đã được tách khỏi repo
 ## Kịch bản
 
 - `video/LOI_THOAI_25_PHUT.md`
+- `video/KE_HOACH_SLIDE_25_PHUT.md` — kế hoạch nội dung/hình ảnh/bullet cho 33 slide.
 - `video/loi_thoai/` — bốn bản tách riêng.
 
 ## Tái tạo animation
@@ -38,3 +41,12 @@ PYTHONPATH=src ../.report-tools/venv/bin/python scripts/video/make_traces.py
 
 Ghi chú: `video/README.md` mô tả nội dung, số liệu và các lưu ý khi ghép.
 
+## Dựng lại slide
+
+```bash
+cd /home/minhle/WORK/Pathfinding_video
+../.report-tools/venv/bin/python scripts/video/make_slides.py
+```
+
+Script dùng `video/slide_assets/`, `video/stills/` và `video/clips/`; không cần
+chạy lại animation.

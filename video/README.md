@@ -36,6 +36,9 @@ trong clip để nhóm tự đặt lower-third tên trên slide/recording.
 ## Cấu trúc thư mục
 
 - `clips/` — bốn clip MP4 1920×1080, 30 fps.
+- `Pathfinding_Slides.pptx` — deck 33 slide dựng theo design DE261; video được nhúng trong các slide demo.
+- `Pathfinding_Slides.pdf` — bản PDF để xem nhanh (video hiển thị poster frame).
+- `slide_assets/` — PNG của figure báo cáo, map crop, diagram dùng trong deck.
 - `stills/` — still dùng cho slide: `astar_final.png`,
   `theta_vs_astar_final.png`, `theta_los_3x3.png`, `jps_final.png`,
   `aco_final.png`.
@@ -43,8 +46,10 @@ trong clip để nhóm tự đặt lower-third tên trên slide/recording.
 - `traces/` — event trace JSON của từng thuật toán.
 - `manifest.json` — scenario, viewport và số liệu tổng hợp.
 - `LOI_THOAI_25_PHUT.md` — kịch bản từng người, cue animation, timeline.
+- `KE_HOACH_SLIDE_25_PHUT.md` — kế hoạch 33 slide: bullet, hint, visual, cue.
 - `loi_thoai/` — bản tách riêng theo từng thành viên để đọc khi ghi hình.
 - `../scripts/video/` — code tạo trace và render.
+- `../scripts/video/make_slides.py` — script dựng lại `Pathfinding_Slides.pptx`.
 
 Thư mục `frames/` và `preview/` là thư mục tạm, chỉ xuất hiện khi chạy
 `render_clips.py`; bản giao này đã xóa chúng để gọn.
