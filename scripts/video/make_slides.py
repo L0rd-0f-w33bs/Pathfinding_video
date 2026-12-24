@@ -33,10 +33,14 @@ GREEN_DARK = RGBColor(0x2E, 0x64, 0x17)
 BLUE_DARK = RGBColor(0x00, 0x81, 0xCC)
 ORANGE_DARK = RGBColor(0xCC, 0x7A, 0x00)
 RED_DARK = RGBColor(0xCC, 0x00, 0x00)
+PURPLE_DARK = RGBColor(0x6B, 0x3F, 0xA0)
+TEAL_DARK = RGBColor(0x00, 0x7A, 0x6E)
 LIGHT_GREEN = RGBColor(0xD9, 0xF4, 0xCD)
 LIGHT_BLUE = RGBColor(0xCA, 0xF5, 0xF7)
 LIGHT_YELLOW = RGBColor(0xFF, 0xF3, 0xC2)
 LIGHT_RED = RGBColor(0xFF, 0xD6, 0xD6)
+LIGHT_PURPLE = RGBColor(0xE9, 0xE0, 0xF7)
+LIGHT_TEAL = RGBColor(0xD9, 0xF2, 0xEE)
 CALLOUT = RGBColor(0xEE, 0xF9, 0xE3)
 BORDER = RGBColor(0xD1, 0xD3, 0xD4)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
@@ -393,8 +397,8 @@ AGENDA = [
     ("02", "A*", "Tìm đường tối ưu bằng f = g + h và heuristic admissible.", LIGHT_BLUE, BLUE_DARK),
     ("03", "Theta* & LOS", "Any-angle path, supercover LOS và phản ví dụ 3×3.", LIGHT_YELLOW, ORANGE_DARK),
     ("04", "JPS", "Pruning đối xứng, jump point và tối ưu trên lưới.", LIGHT_RED, RED_DARK),
-    ("05", "ACO", "Ant Colony Optimization và biến thể informed ACO.", LIGHT_GREEN, GREEN_DARK),
-    ("06", "Kết luận", "So sánh bốn thuật toán, giới hạn và hướng phát triển.", LIGHT_BLUE, BLUE_DARK),
+    ("05", "ACO", "Ant Colony Optimization và biến thể informed ACO.", LIGHT_PURPLE, PURPLE_DARK),
+    ("06", "Kết luận", "So sánh bốn thuật toán, giới hạn và hướng phát triển.", LIGHT_TEAL, TEAL_DARK),
 ]
 
 
@@ -429,16 +433,17 @@ def build_agenda(prs):
 def build_section(prs, number, title, subtitle, active):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     page = len(prs.slides)
-    add_rect(slide, -0.40, -0.62, 7.73, 12.48, fill=LIGHT_GREEN, line=None)
+    bg, fg = AGENDA[number - 1][3], AGENDA[number - 1][4]
+    add_rect(slide, -0.40, -0.62, 7.73, 12.48, fill=bg, line=None)
     add_header(slide, page, None)
     add_text(
         slide, 1.12, 3.08, 5.62, 3.95, f"{number:02d}",
-        size=200, color=GREEN_DARK, bold=True, font=FONT_BOLD,
+        size=200, color=fg, bold=True, font=FONT_BOLD,
         align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE
     )
     add_text(
         slide, 8.11, 3.91, 9.90, 0.45, f"Phần {number:02d}",
-        size=24, color=GREEN_DARK, bold=True, font=FONT_BOLD, align=PP_ALIGN.LEFT
+        size=24, color=fg, bold=True, font=FONT_BOLD, align=PP_ALIGN.LEFT
     )
     add_text(
         slide, 8.11, 4.36, 11.38, 0.95, title,
@@ -449,7 +454,7 @@ def build_section(prs, number, title, subtitle, active):
         size=22.5, color=GRAY, align=PP_ALIGN.LEFT
     )
     for i in range(6):
-        color = GREEN_DARK if i + 1 == active else RGBColor(0xE5, 0xE5, 0xE5)
+        color = fg if i + 1 == active else RGBColor(0xE5, 0xE5, 0xE5)
         add_rect(slide, 8.12 + i * 1.15, 9.52, 1.00, 0.15, fill=color, line=None)
     add_notes(slide, f"Section {number:02d} — {title}.")
     return slide

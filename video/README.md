@@ -36,7 +36,7 @@ trong clip để nhóm tự đặt lower-third tên trên slide/recording.
 ## Cấu trúc thư mục
 
 - `clips/` — bốn clip MP4 1920×1080, 30 fps.
-- `Pathfinding_Slides.pptx` — deck 40 slide dựng theo design DE261 (thêm Mục lục và 6 section opener); video được nhúng trong các slide demo.
+- `Pathfinding_Slides.pptx` — deck 40 slide dựng theo design DE261 (thêm Mục lục và 6 section opener, mỗi mục một màu riêng); video được nhúng trong các slide demo.
 - `Pathfinding_Slides.pdf` — bản PDF để xem nhanh (video hiển thị poster frame).
 - `slide_assets/` — PNG của figure báo cáo, map crop, diagram dùng trong deck.
 - `stills/` — still dùng cho slide: `astar_final.png`,
