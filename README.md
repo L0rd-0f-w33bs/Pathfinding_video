@@ -7,8 +7,9 @@ Toàn bộ file video/animation và tool render đã được tách khỏi repo
 ## Cấu trúc
 
 - `video/` — clip, still, trace, manifest, kịch bản và bản lời thoại theo người.
-- `video/Pathfinding_Slides.pptx` — slide thuyết trình 33 slide theo design DE261.
+- `video/Pathfinding_Slides.pptx` — slide thuyết trình 40 slide theo design DE261 (33 nội dung + Mục lục + 6 section opener).
 - `video/Pathfinding_Slides.pdf` — bản PDF xem nhanh.
+- `fonts/Inter/` — font Inter dùng trong deck (SIL OFL 1.1); cài nếu máy chưa có.
 - `scripts/video/` — script tạo trace/render đã dùng.
 - `trace_hooks.patch` — diff trace hook optional của 5 file thuật toán.
 
@@ -22,7 +23,7 @@ Toàn bộ file video/animation và tool render đã được tách khỏi repo
 ## Kịch bản
 
 - `video/LOI_THOAI_25_PHUT.md`
-- `video/KE_HOACH_SLIDE_25_PHUT.md` — kế hoạch nội dung/hình ảnh/bullet cho 33 slide.
+- `video/KE_HOACH_SLIDE_25_PHUT.md` — kế hoạch nội dung/hình ảnh/bullet cho 33 slide gốc; deck hiện có thêm Mục lục và 6 section opener.
 - `video/loi_thoai/` — bốn bản tách riêng.
 
 ## Tái tạo animation

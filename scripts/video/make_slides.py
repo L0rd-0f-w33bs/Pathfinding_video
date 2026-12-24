@@ -42,12 +42,12 @@ BORDER = RGBColor(0xD1, 0xD3, 0xD4)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 BLACK = RGBColor(0x00, 0x00, 0x00)
 
-FONT = "Inter 1"
-FONT_BOLD = "Inter 1 Bold"
-FONT_SECTION = "Inter 2"
-FONT_SECTION_BOLD = "Inter 2 Bold"
-FONT_FINAL = "Ubuntu Bold"
-FONT_CODE = "Consolas"
+FONT = "Inter"
+FONT_BOLD = "Inter"
+FONT_SECTION = "Inter"
+FONT_SECTION_BOLD = "Inter"
+FONT_FINAL = "Inter"
+FONT_CODE = "Inter"
 
 SPEAKERS = {
     "son": "Trương Minh Sơn — A*",
@@ -323,8 +323,6 @@ def new_slide(prs, title=None, *, speaker=None, section=None, header=True, title
         add_header(slide, page, title, title_size=title_size)
     if section:
         add_section_tag(slide, section)
-    if speaker:
-        add_lower_third(slide, speaker)
     return slide
 
 
@@ -386,15 +384,81 @@ def build_title(prs):
         "Giảng viên hướng dẫn: Lê Hồng Trang",
         size=30, color=GRAY, bold=True, font=FONT_BOLD, align=PP_ALIGN.CENTER
     )
-    add_lower_third(slide, SPEAKERS["son_intro"])
     add_notes(slide, "Trương Minh Sơn · 0:00–0:15 · Title slide. Giới thiệu nhóm và đề tài.")
+    return slide
+
+
+AGENDA = [
+    ("01", "Đặt vấn đề", "Bài toán, benchmark và bốn thuật toán so sánh.", LIGHT_GREEN, GREEN_DARK),
+    ("02", "A*", "Tìm đường tối ưu bằng f = g + h và heuristic admissible.", LIGHT_BLUE, BLUE_DARK),
+    ("03", "Theta* & LOS", "Any-angle path, supercover LOS và phản ví dụ 3×3.", LIGHT_YELLOW, ORANGE_DARK),
+    ("04", "JPS", "Pruning đối xứng, jump point và tối ưu trên lưới.", LIGHT_RED, RED_DARK),
+    ("05", "ACO", "Ant Colony Optimization và biến thể informed ACO.", LIGHT_GREEN, GREEN_DARK),
+    ("06", "Kết luận", "So sánh bốn thuật toán, giới hạn và hướng phát triển.", LIGHT_BLUE, BLUE_DARK),
+]
+
+
+def build_agenda(prs):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    add_header(slide, len(prs.slides), None)
+    add_text(
+        slide, 1.12, 1.58, 10.42, 1.19, "Mục Lục",
+        size=54, color=GRAY, bold=True, font=FONT_BOLD, align=PP_ALIGN.LEFT
+    )
+    for i, (num, title, desc, bg, fg) in enumerate(AGENDA):
+        y = 3.12 + i * 1.19
+        add_rect(slide, 1.12, y, 17.75, 1.04, fill=bg, line=None)
+        add_text(
+            slide, 1.54, y + 0.12, 1.35, 0.78, num,
+            size=46, color=fg, bold=True, font=FONT_BOLD,
+            align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE
+        )
+        add_text(
+            slide, 3.12, y + 0.06, 2.75, 0.90, title,
+            size=21, color=GRAY, bold=True, font=FONT_BOLD,
+            align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE
+        )
+        add_text(
+            slide, 6.08, y + 0.06, 12.45, 0.90, desc,
+            size=21, color=GRAY, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE
+        )
+    add_notes(slide, "Mục lục: 6 phần — Đặt vấn đề, A*, Theta* & LOS, JPS, ACO, Kết luận.")
+    return slide
+
+
+def build_section(prs, number, title, subtitle, active):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    page = len(prs.slides)
+    add_rect(slide, -0.40, -0.62, 7.73, 12.48, fill=LIGHT_GREEN, line=None)
+    add_header(slide, page, None)
+    add_text(
+        slide, 1.12, 3.08, 5.62, 3.95, f"{number:02d}",
+        size=200, color=GREEN_DARK, bold=True, font=FONT_BOLD,
+        align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE
+    )
+    add_text(
+        slide, 8.11, 3.91, 9.90, 0.45, f"Phần {number:02d}",
+        size=24, color=GREEN_DARK, bold=True, font=FONT_BOLD, align=PP_ALIGN.LEFT
+    )
+    add_text(
+        slide, 8.11, 4.36, 11.38, 0.95, title,
+        size=48, color=GRAY, bold=True, font=FONT_BOLD, align=PP_ALIGN.LEFT
+    )
+    add_text(
+        slide, 8.11, 5.58, 10.42, 0.95, subtitle,
+        size=22.5, color=GRAY, align=PP_ALIGN.LEFT
+    )
+    for i in range(6):
+        color = GREEN_DARK if i + 1 == active else RGBColor(0xE5, 0xE5, 0xE5)
+        add_rect(slide, 8.12 + i * 1.15, 9.52, 1.00, 0.15, fill=color, line=None)
+    add_notes(slide, f"Section {number:02d} — {title}.")
     return slide
 
 
 def build_final(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_picture_fit(slide, ASSETS / "wireframe.png", 9.02, -1.61, 5.44, 5.12)
-    add_picture_fit(slide, ASSETS / "wireframe.png", 16.98, 4.04, 5.44, 5.12)
+    add_picture_fit(slide, ASSETS / "wire_duo_green_blue.png", 9.02, -1.61, 5.44, 5.12)
+    add_picture_fit(slide, ASSETS / "wire_duo_yellow_red.png", 16.98, 4.04, 5.44, 5.12)
     add_text(
         slide, 2.6, 4.20, 14.8, 1.55, "Cảm ơn!",
         size=92, color=GRAY, bold=True, font=FONT_FINAL,
@@ -404,11 +468,25 @@ def build_final(prs):
         slide, 2.6, 5.80, 14.8, 0.7, "Thầy/cô và các bạn đã theo dõi",
         size=32, color=GRAY, align=PP_ALIGN.CENTER
     )
+    pills = [
+        ("A*", "A*", LIGHT_GREEN, GREEN_DARK),
+        ("Theta*", "Theta*", LIGHT_BLUE, BLUE_DARK),
+        ("JPS", "JPS", LIGHT_YELLOW, ORANGE_DARK),
+        ("ACO", "ACO", LIGHT_RED, RED_DARK),
+    ]
+    start_x = 5.20
+    for i, (label, _name, bg, fg) in enumerate(pills):
+        x = start_x + i * 2.45
+        add_rect(slide, x, 7.10, 2.28, 0.64, fill=bg, line=None)
+        add_text(
+            slide, x, 7.17, 2.28, 0.50, label,
+            size=23, color=fg, bold=True, font=FONT_BOLD,
+            align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE
+        )
     add_text(
         slide, 2.6, 8.30, 14.8, 0.5, "Pathfinding · CO5115",
         size=23, color=GRAY_LIGHT, align=PP_ALIGN.CENTER
     )
-    add_lower_third(slide, SPEAKERS["minh_final"])
     add_notes(slide, "Lê Quang Minh · 23:15–23:25 · Lời cảm ơn cuối video.")
     return slide
 
@@ -420,6 +498,8 @@ def main():
     prs.core_properties.title = "Tìm đường trên lưới — A*, Theta*, JPS và ACO"
     prs.core_properties.author = "Nhóm Pathfinding — CO5115"
     build_title(prs)
+    build_agenda(prs)
+    build_section(prs, 1, "Đặt vấn đề", "Bài toán, benchmark và bốn thuật toán so sánh.", 1)
 
     # 02 — Hook
     s = new_slide(prs, "Cùng một bản đồ, bốn cách tìm đường", speaker=SPEAKERS["son"])
@@ -462,8 +542,9 @@ def main():
     add_callout(s, "Mọi thuật toán dùng chung movement model và legal-path contract.", y=7.30, h=1.10, size=20)
     add_notes(s, "Trương Minh Sơn · 1:25–2:15 · Benchmark, protocol, metric.")
 
+    build_section(prs, 2, "A*", "Tìm đường tối ưu bằng f = g + h và heuristic admissible.", 2)
     # 05 — A* idea
-    s = new_slide(prs, "A* — tối ưu bằng ước lượng", speaker=SPEAKERS["son"], section="PHẦN 01 · A*")
+    s = new_slide(prs, "A* — tối ưu bằng ước lượng", speaker=SPEAKERS["son"])
     add_card(s, 1.12, 2.95, 8.33, 5.90, label="Ý tưởng", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              bullets=[
                  "**f(n) = g(n) + h(n)**.",
@@ -546,8 +627,9 @@ def main():
     add_callout(s, "A* vẫn là lựa chọn tự nhiên khi cần tối ưu chắc chắn.")
     add_notes(s, "Trương Minh Sơn · 5:35–6:40 · Kết luận phần A*; chuyển sang Theta*.")
 
+    build_section(prs, 3, "Theta* & LOS", "Any-angle path, supercover LOS và phản ví dụ 3×3.", 3)
     # 11 — Theta* idea
-    s = new_slide(prs, "Theta* — any-angle path", speaker=SPEAKERS["minh"], section="PHẦN 02 · THETA* & LOS")
+    s = new_slide(prs, "Theta* — any-angle path", speaker=SPEAKERS["minh"])
     add_card(s, 1.12, 2.95, 8.33, 5.90, label="Any-angle", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              bullets=[
                  "Waypoint nối bằng đoạn thẳng nếu có LOS.",
@@ -630,8 +712,9 @@ def main():
     add_callout(s, "Tiếp theo: JPS giữ lưới tối ưu nhưng giảm số node.")
     add_notes(s, "Lê Quang Minh · 10:35–11:53 · Kết luận Theta*; chuyển sang JPS.")
 
+    build_section(prs, 4, "JPS", "Pruning đối xứng, jump point và tối ưu trên lưới.", 4)
     # 17 — JPS idea
-    s = new_slide(prs, "JPS — pruning đối xứng", speaker=SPEAKERS["triet"], section="PHẦN 03 · JPS")
+    s = new_slide(prs, "JPS — pruning đối xứng", speaker=SPEAKERS["triet"])
     add_card(s, 1.12, 2.95, 8.33, 5.90, label="Symmetry pruning", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              bullets=[
                  "Nhiều thứ tự bước cho cùng path.",
@@ -704,8 +787,9 @@ def main():
     add_callout(s, "Tiếp theo: ACO và metaheuristic search.")
     add_notes(s, "Trần Minh Triết · 15:40–17:03 · Kết luận JPS; chuyển sang ACO.")
 
+    build_section(prs, 5, "ACO", "Ant Colony Optimization và biến thể informed ACO.", 5)
     # 23 — ACO idea
-    s = new_slide(prs, "ACO — học đường đi từ pheromone", speaker=SPEAKERS["tuan"], section="PHẦN 04 · ACO")
+    s = new_slide(prs, "ACO — học đường đi từ pheromone", speaker=SPEAKERS["tuan"])
     add_card(s, 1.12, 2.95, 8.33, 5.90, label="Ant colony", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              bullets=[
                  "Ant chọn neighbor theo **τ^α · η^β**.",
@@ -803,6 +887,7 @@ def main():
     add_callout(s, "Mời Lê Quang Minh chốt phần tổng kết.", size=19)
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 21:30–22:31 · Kết luận ACO; chuyển sang Minh.")
 
+    build_section(prs, 6, "Kết luận", "So sánh bốn thuật toán, giới hạn và hướng phát triển.", 6)
     # 31 — final comparison
     s = new_slide(prs, "Kết luận tổng quát", speaker=SPEAKERS["minh_final"])
     add_picture_fit(s, ASSETS / "fig_main_runtime_expanded.png", 1.12, 2.68, 11.25, 5.55)

@@ -36,7 +36,7 @@ trong clip để nhóm tự đặt lower-third tên trên slide/recording.
 ## Cấu trúc thư mục
 
 - `clips/` — bốn clip MP4 1920×1080, 30 fps.
-- `Pathfinding_Slides.pptx` — deck 33 slide dựng theo design DE261; video được nhúng trong các slide demo.
+- `Pathfinding_Slides.pptx` — deck 40 slide dựng theo design DE261 (thêm Mục lục và 6 section opener); video được nhúng trong các slide demo.
 - `Pathfinding_Slides.pdf` — bản PDF để xem nhanh (video hiển thị poster frame).
 - `slide_assets/` — PNG của figure báo cáo, map crop, diagram dùng trong deck.
 - `stills/` — still dùng cho slide: `astar_final.png`,
@@ -46,7 +46,7 @@ trong clip để nhóm tự đặt lower-third tên trên slide/recording.
 - `traces/` — event trace JSON của từng thuật toán.
 - `manifest.json` — scenario, viewport và số liệu tổng hợp.
 - `LOI_THOAI_25_PHUT.md` — kịch bản từng người, cue animation, timeline.
-- `KE_HOACH_SLIDE_25_PHUT.md` — kế hoạch 33 slide: bullet, hint, visual, cue.
+- `KE_HOACH_SLIDE_25_PHUT.md` — kế hoạch 33 slide gốc: bullet, hint, visual, cue (deck hiện có thêm Mục lục + section opener).
 - `loi_thoai/` — bản tách riêng theo từng thành viên để đọc khi ghi hình.
 - `../scripts/video/` — code tạo trace và render.
 - `../scripts/video/make_slides.py` — script dựng lại `Pathfinding_Slides.pptx`.
@@ -83,7 +83,7 @@ Phần sửa này không còn trong repo gốc; diff được lưu ở
 - Thời lượng kịch bản: **23:25**, dưới trần 25:00.
 - Cue animation: A\* 3:15, Theta\* 8:45, JPS 13:10, ACO 19:10.
 - Kết luận tổng quát cuối video do Lê Quang Minh trình bày.
-- Mỗi đoạn có title card/tên người trình bày; giữ lower-third tên trong suốt
-  đoạn.
+- Deck đã bỏ lower-third tên thành viên ở chân trang; không chèn lại tên khi
+  ghi hình để giữ bố cục sạch.
 - Không trộn số `main.csv` với `jps_vs_astar.csv` khi nói runtime.
 - Theta\* không phải “tối ưu any-angle”; ACO naive khác informed ACO.
