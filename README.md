@@ -7,7 +7,7 @@ Toàn bộ file video/animation và tool render đã được tách khỏi repo
 ## Cấu trúc
 
 - `video/` — clip, still, trace, manifest, kịch bản và bản lời thoại theo người.
-- `video/Pathfinding_Slides.pptx` — slide thuyết trình 40 slide theo design DE261 (33 nội dung + Mục lục + 6 section opener, mỗi mục một màu riêng).
+- `video/Pathfinding_Slides.pptx` — slide thuyết trình 40 slide theo design DE261 (33 nội dung + Mục lục + 6 section opener, mỗi mục một màu riêng; callout kết luận dùng màu chương).
 - `video/Pathfinding_Slides.pdf` — bản PDF xem nhanh.
 - `fonts/Inter/` — font Inter dùng trong deck (SIL OFL 1.1); cài nếu máy chưa có.
 - `scripts/video/` — script tạo trace/render đã dùng.

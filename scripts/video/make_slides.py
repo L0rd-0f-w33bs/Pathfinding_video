@@ -45,6 +45,7 @@ CALLOUT = RGBColor(0xEE, 0xF9, 0xE3)
 BORDER = RGBColor(0xD1, 0xD3, 0xD4)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 BLACK = RGBColor(0x00, 0x00, 0x00)
+CURRENT_THEME = (LIGHT_GREEN, GREEN_DARK)
 
 FONT = "Inter"
 FONT_BOLD = "Inter"
@@ -260,10 +261,11 @@ def add_header(slide, page: int, title: str | None, *, title_size=45):
 
 
 def add_callout(slide, text, *, y=9.06, h=1.04, size=19.5):
-    add_rect(slide, 1.12, y, 17.75, h, fill=CALLOUT, line=None)
+    bg, fg = CURRENT_THEME
+    add_rect(slide, 1.12, y, 17.75, h, fill=bg, line=None)
     add_text(
         slide, 1.45, y + 0.12, 17.09, h - 0.24, text,
-        size=size, color=GREEN_DARK, bold=True, font=FONT_BOLD,
+        size=size, color=fg, bold=True, font=FONT_BOLD,
         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE
     )
 
@@ -431,9 +433,11 @@ def build_agenda(prs):
 
 
 def build_section(prs, number, title, subtitle, active):
+    global CURRENT_THEME
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     page = len(prs.slides)
     bg, fg = AGENDA[number - 1][3], AGENDA[number - 1][4]
+    CURRENT_THEME = (bg, fg)
     add_rect(slide, -0.40, -0.62, 7.73, 12.48, fill=bg, line=None)
     add_header(slide, page, None)
     add_text(
@@ -465,32 +469,13 @@ def build_final(prs):
     add_picture_fit(slide, ASSETS / "wire_duo_green_blue.png", 9.02, -1.61, 5.44, 5.12)
     add_picture_fit(slide, ASSETS / "wire_duo_yellow_red.png", 16.98, 4.04, 5.44, 5.12)
     add_text(
-        slide, 2.6, 4.20, 14.8, 1.55, "Cảm ơn!",
+        slide, 2.6, 4.45, 14.8, 1.55, "Cảm ơn!",
         size=92, color=GRAY, bold=True, font=FONT_FINAL,
         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE
     )
     add_text(
-        slide, 2.6, 5.80, 14.8, 0.7, "Thầy/cô và các bạn đã theo dõi",
+        slide, 2.6, 6.05, 14.8, 0.7, "Thầy/cô và các bạn đã theo dõi",
         size=32, color=GRAY, align=PP_ALIGN.CENTER
-    )
-    pills = [
-        ("A*", "A*", LIGHT_GREEN, GREEN_DARK),
-        ("Theta*", "Theta*", LIGHT_BLUE, BLUE_DARK),
-        ("JPS", "JPS", LIGHT_YELLOW, ORANGE_DARK),
-        ("ACO", "ACO", LIGHT_RED, RED_DARK),
-    ]
-    start_x = 5.20
-    for i, (label, _name, bg, fg) in enumerate(pills):
-        x = start_x + i * 2.45
-        add_rect(slide, x, 7.10, 2.28, 0.64, fill=bg, line=None)
-        add_text(
-            slide, x, 7.17, 2.28, 0.50, label,
-            size=23, color=fg, bold=True, font=FONT_BOLD,
-            align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE
-        )
-    add_text(
-        slide, 2.6, 8.30, 14.8, 0.5, "Pathfinding · CO5115",
-        size=23, color=GRAY_LIGHT, align=PP_ALIGN.CENTER
     )
     add_notes(slide, "Lê Quang Minh · 23:15–23:25 · Lời cảm ơn cuối video.")
     return slide
