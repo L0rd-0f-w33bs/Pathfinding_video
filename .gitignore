@@ -5,3 +5,4 @@ __pycache__/
 # Renderer scratch output
 video/frames/
 video/preview/
+.~lock.*
