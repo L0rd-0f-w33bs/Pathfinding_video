@@ -60,7 +60,7 @@ Trong clip minh họa vùng 88×88 của `16room_000` scenario 0, các ô xanh l
 ### Slide 11 — Vì sao A\* tối ưu? *(3:25–4:40)*
 Có ba tính chất đảm bảo tính đúng của A\*. Thứ nhất, octile heuristic là **admissible**: `h_octile(n) ≤ h*(n)`, không bao giờ ước lượng quá chi phí thật. Thứ hai, octile là **consistent**: với mọi cạnh hợp lệ `(u, v)`, `|h(u) − h(v)| ≤ c(u, v)`. Nhờ đó, mỗi khi một node được pop khỏi open list thì giá trị `g` của nó đã là cuối cùng, và mỗi node chỉ bị expanded tối đa một lần — đây cũng là lý do closed set luôn an toàn. Thứ ba, tại lần đầu goal được pop, A\* đảm bảo trả về optimal path.
 
-Về độ phức tạp, với binary heap, A\* tốn `O(|E| log |V|)` thời gian và `O(|V|)` bộ nhớ. Trong Python, chi phí thực tế chủ yếu đến từ thao tác heap và hash table khi open list phình to.
+Về độ phức tạp, với binary heap, A\* tốn `O(|E| log |V|)` thời gian và `O(|V|)` bộ nhớ. Trong Python, chi phí thực tế chủ yếu đến từ thao tác heap và hash table khi open list có kích thước lớn.
 
 ### Slide 12 — A\* — baseline tối ưu *(4:40–5:35)*
 Nhìn vào kết quả trên toàn bộ 70 scenario TEST: A\* khớp chính xác cột `optimal_distance` của MovingAI trên cả **70/70** scenario với optimality gap đúng bằng **0**. Median expanded node là **51.902,5** và median runtime là **576,4 ms** trong main benchmark (Python thuần). Riêng trên `16room_000[0]` trong clip vừa rồi, A\* mở rộng 1.093 node và trả về cost 92,01.
@@ -68,4 +68,4 @@ Nhìn vào kết quả trên toàn bộ 70 scenario TEST: A\* khớp chính xác
 ### Slide 13 — Kết luận phần A\* *(5:35–6:40)*
 Tóm lại, A\* là baseline chuẩn: tối ưu, tổng quát, dễ cài đặt và làm mốc để tính optimality gap cho cả Theta\*, JPS lẫn ACO. Dù mở rộng nhiều node hơn JPS, A\* vẫn là lựa chọn tự nhiên khi ta cần sự đảm bảo tối ưu tuyệt đối và mã nguồn dễ kiểm chứng.
 
-Câu hỏi tiếp theo là: nếu nới lỏng ràng buộc lưới để đi thẳng theo góc bất kỳ (**any-angle**) thì chuyện gì sẽ xảy ra? Mời bạn Lê Quang Minh trình bày phần Theta\* và LOS.
+Câu hỏi tiếp theo là: nếu nới lỏng ràng buộc lưới để đi thẳng theo góc bất kỳ (**any-angle**) thì kết quả sẽ thay đổi ra sao? Mời bạn Lê Quang Minh trình bày phần Theta\* và LOS.

@@ -19,12 +19,12 @@
 ### Slide 15 — Theta\* — any-angle path *(6:45–7:30)*
 Mình là Lê Quang Minh, phụ trách phần Theta\* và LOS. Theta\* mở rộng A\* bằng ý tưởng any-angle: nếu `parent(s)` nhìn thẳng tới neighbour `s'` mà không vướng obstacle, thuật toán có thể nối tắt thẳng `parent(s) → s'`. Như vậy, mỗi neighbour được xét hai phương án: **PATH 1** là bước lưới thông thường `s → s'`, còn **PATH 2** là đường tắt `parent(s) → s'` khi có line of sight.
 
-Vì không gian tìm kiếm là any-angle, Theta\* bắt buộc dùng Euclidean heuristic. Mã nguồn chủ động không cho ghi đè bằng octile distance, vì octile có thể overestimate một đoạn đi thẳng và làm mất tính admissible. Nhìn hai bản đồ bên phải: cùng start/goal trên `16room_000[0]`, A\* cho cost 92,01 trong khi Theta\* rút xuống còn 87,97.
+Vì không gian tìm kiếm là any-angle, Theta\* bắt buộc dùng Euclidean heuristic. Mã nguồn chủ động không cho ghi đè bằng octile distance, vì octile có thể overestimate một đoạn đi thẳng và làm mất tính admissible. Nhìn sơ đồ minh họa bên phải: khi có supercover LOS, đường tắt **PATH 2** (`p → s'`, cost `√5 ≈ 2,24`) ngắn hơn bước lưới **PATH 1** (`p → s → s'`, cost `1 + √2 ≈ 2,41`). Trên bản đồ thực tế `16room_000[0]`, nhờ cơ chế này mà A\* có cost 92,01 còn Theta\* rút xuống còn 87,97.
 
 ### Slide 16 — Supercover LOS — 4 quy tắc *(7:30–8:45)*
 Điểm tinh tế nhất của cài đặt nằm ở **supercover LOS** với bốn quy tắc: hai endpoint phải free; mọi ô mà đoạn thẳng đi qua hoặc chạm vào đều phải free; nếu đoạn thẳng chạm góc của một obstacle cell thì trả `false` (lựa chọn bảo thủ); và nếu chỉ đi qua giao điểm của bốn ô free thì hợp lệ.
 
-Quy tắc thứ ba cần xử lý cẩn thận: nếu hiểu nhầm thành "từ chối mọi góc", toàn bộ bước chéo đơn vị sẽ bị loại và Theta\* âm thầm suy biến thành tìm kiếm 4-connected. Và trên lưới 3×3 bên phải — với `s = (1,0)`, `g = (0,1)` và obstacle tại `(0,0)` — đoạn chéo thẳng dài √2 chạm đúng góc obstacle nên bị loại; path hợp lệ dài 2,0. Đây không phải bug mà là hệ quả trực tiếp của quy tắc no-corner-cutting.
+Quy tắc thứ ba cần xử lý cẩn thận: nếu hiểu nhầm thành "từ chối mọi góc", toàn bộ bước chéo đơn vị sẽ bị loại và Theta\* tự động suy biến thành tìm kiếm 4-connected. Và trên lưới 3×3 bên phải — với `s = (1,0)`, `g = (0,1)` và obstacle tại `(0,0)` — đoạn chéo thẳng dài √2 chạm đúng góc obstacle nên bị loại; path hợp lệ dài 2,0. Đây không phải bug mà là hệ quả trực tiếp của quy tắc no-corner-cutting.
 
 ### Slide 17 — Animation: A\* vs Theta\* (`theta.mp4`) *(8:45–8:59)*
 **[CUE 8:45 — bật `theta.mp4`, dài 14 giây; giữ frame cuối khi hết clip.]**

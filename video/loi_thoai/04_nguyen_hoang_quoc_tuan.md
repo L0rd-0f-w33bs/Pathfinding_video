@@ -37,7 +37,7 @@ Clip minh họa một seed duy nhất (seed 0) của informed ACO với `β = 2,
 ### Slide 33 — ACO naive vs informed *(19:22–20:10)*
 Kết quả trên 70 scenario TEST (30 seed, budget 500 ms) cho thấy sự khác biệt rất rõ:
 - **ACO naive** chỉ đạt **1,4%** thành công (30/2.100 run, 0% trên maze).
-- **ACO-Octile (β=8)** khá hơn một chút nhưng vẫn chỉ đạt **19,7%**.
+- **ACO-Octile (β=8)** cải thiện phần nào nhưng vẫn chỉ đạt **19,7%**.
 - **ACO-Dijkstra (β=8)** đạt **98,6%** (100% trên room, 96,7% trên maze) với median gap chỉ **0,24%**.
 
 Điểm rất đáng chú ý là trường hợp thất bại duy nhất (0/30 run) nằm ở **`maze512-1-0` scenario 9**. Nguyên nhân không phải do budget hay potential, mà vì chính optimal path dài tới **4.288 ô**, vượt quá `step_limit = 4.160` trong cài đặt ACO. Vì vậy mình nhấn mạnh lại: báo cáo luôn tách bạch pure ACO và hybrid informed ACO.
@@ -53,4 +53,4 @@ Bên phải là đo peak memory bằng subprocess độc lập: Python interpret
 ### Slide 36 — Kết luận phần ACO *(21:30–22:31)*
 Tóm lại, pure ACO không cạnh tranh được ở quy mô này (1,4% thành công), và biến thể informed chỉ thực sự mạnh khi được cung cấp exact potential — tức là đã trở thành hybrid A\*–ACO. Theo đúng tinh thần No Free Lunch, ta không thể khẳng định một thuật toán duy nhất luôn tối ưu trong mọi trường hợp; mọi kết luận phải gắn rõ với bài toán, thông tin đầu vào và metric đo lường.
 
-Mời bạn Lê Quang Minh chốt lại phần kết luận tổng quát.
+Tiếp theo, bạn Lê Quang Minh sẽ trình bày phần kết luận tổng quát.

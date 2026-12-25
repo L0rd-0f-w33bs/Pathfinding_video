@@ -63,7 +63,7 @@ Trong clip minh họa vùng 88×88 của `16room_000` scenario 0, các ô xanh l
 ### Slide 11 — Vì sao A\* tối ưu? *(3:25–4:40)*
 Có ba tính chất đảm bảo tính đúng của A\*. Thứ nhất, octile heuristic là **admissible**: `h_octile(n) ≤ h*(n)`, không bao giờ ước lượng quá chi phí thật. Thứ hai, octile là **consistent**: với mọi cạnh hợp lệ `(u, v)`, `|h(u) − h(v)| ≤ c(u, v)`. Nhờ đó, mỗi khi một node được pop khỏi open list thì giá trị `g` của nó đã là cuối cùng, và mỗi node chỉ bị expanded tối đa một lần — đây cũng là lý do closed set luôn an toàn. Thứ ba, tại lần đầu goal được pop, A\* đảm bảo trả về optimal path.
 
-Về độ phức tạp, với binary heap, A\* tốn `O(|E| log |V|)` thời gian và `O(|V|)` bộ nhớ. Trong Python, chi phí thực tế chủ yếu đến từ thao tác heap và hash table khi open list phình to.
+Về độ phức tạp, với binary heap, A\* tốn `O(|E| log |V|)` thời gian và `O(|V|)` bộ nhớ. Trong Python, chi phí thực tế chủ yếu đến từ thao tác heap và hash table khi open list có kích thước lớn.
 
 ### Slide 12 — A\* — baseline tối ưu *(4:40–5:35)*
 Nhìn vào kết quả trên toàn bộ 70 scenario TEST: A\* khớp chính xác cột `optimal_distance` của MovingAI trên cả **70/70** scenario với optimality gap đúng bằng **0**. Median expanded node là **51.902,5** và median runtime là **576,4 ms** trong main benchmark (Python thuần). Riêng trên `16room_000[0]` trong clip vừa rồi, A\* mở rộng 1.093 node và trả về cost 92,01.
@@ -71,7 +71,7 @@ Nhìn vào kết quả trên toàn bộ 70 scenario TEST: A\* khớp chính xác
 ### Slide 13 — Kết luận phần A\* *(5:35–6:40)*
 Tóm lại, A\* là baseline chuẩn: tối ưu, tổng quát, dễ cài đặt và làm mốc để tính optimality gap cho cả Theta\*, JPS lẫn ACO. Dù mở rộng nhiều node hơn JPS, A\* vẫn là lựa chọn tự nhiên khi ta cần sự đảm bảo tối ưu tuyệt đối và mã nguồn dễ kiểm chứng.
 
-Câu hỏi tiếp theo là: nếu nới lỏng ràng buộc lưới để đi thẳng theo góc bất kỳ (**any-angle**) thì chuyện gì sẽ xảy ra? Mời bạn Lê Quang Minh trình bày phần Theta\* và LOS.
+Câu hỏi tiếp theo là: nếu nới lỏng ràng buộc lưới để đi thẳng theo góc bất kỳ (**any-angle**) thì kết quả sẽ thay đổi ra sao? Mời bạn Lê Quang Minh trình bày phần Theta\* và LOS.
 
 ---
 
@@ -83,12 +83,12 @@ Câu hỏi tiếp theo là: nếu nới lỏng ràng buộc lưới để đi th
 ### Slide 15 — Theta\* — any-angle path *(6:45–7:30)*
 Mình là Lê Quang Minh, phụ trách phần Theta\* và LOS. Theta\* mở rộng A\* bằng ý tưởng any-angle: nếu `parent(s)` nhìn thẳng tới neighbour `s'` mà không vướng obstacle, thuật toán có thể nối tắt thẳng `parent(s) → s'`. Như vậy, mỗi neighbour được xét hai phương án: **PATH 1** là bước lưới thông thường `s → s'`, còn **PATH 2** là đường tắt `parent(s) → s'` khi có line of sight.
 
-Vì không gian tìm kiếm là any-angle, Theta\* bắt buộc dùng Euclidean heuristic. Mã nguồn chủ động không cho ghi đè bằng octile distance, vì octile có thể overestimate một đoạn đi thẳng và làm mất tính admissible. Nhìn hai bản đồ bên phải: cùng start/goal trên `16room_000[0]`, A\* cho cost 92,01 trong khi Theta\* rút xuống còn 87,97.
+Vì không gian tìm kiếm là any-angle, Theta\* bắt buộc dùng Euclidean heuristic. Mã nguồn chủ động không cho ghi đè bằng octile distance, vì octile có thể overestimate một đoạn đi thẳng và làm mất tính admissible. Nhìn sơ đồ minh họa bên phải: khi có supercover LOS, đường tắt **PATH 2** (`p → s'`, cost `√5 ≈ 2,24`) ngắn hơn bước lưới **PATH 1** (`p → s → s'`, cost `1 + √2 ≈ 2,41`). Trên bản đồ thực tế `16room_000[0]`, nhờ cơ chế này mà A\* có cost 92,01 còn Theta\* rút xuống còn 87,97.
 
 ### Slide 16 — Supercover LOS — 4 quy tắc *(7:30–8:45)*
 Điểm tinh tế nhất của cài đặt nằm ở **supercover LOS** với bốn quy tắc: hai endpoint phải free; mọi ô mà đoạn thẳng đi qua hoặc chạm vào đều phải free; nếu đoạn thẳng chạm góc của một obstacle cell thì trả `false` (lựa chọn bảo thủ); và nếu chỉ đi qua giao điểm của bốn ô free thì hợp lệ.
 
-Quy tắc thứ ba cần xử lý cẩn thận: nếu hiểu nhầm thành "từ chối mọi góc", toàn bộ bước chéo đơn vị sẽ bị loại và Theta\* âm thầm suy biến thành tìm kiếm 4-connected. Và trên lưới 3×3 bên phải — với `s = (1,0)`, `g = (0,1)` và obstacle tại `(0,0)` — đoạn chéo thẳng dài √2 chạm đúng góc obstacle nên bị loại; path hợp lệ dài 2,0. Đây không phải bug mà là hệ quả trực tiếp của quy tắc no-corner-cutting.
+Quy tắc thứ ba cần xử lý cẩn thận: nếu hiểu nhầm thành "từ chối mọi góc", toàn bộ bước chéo đơn vị sẽ bị loại và Theta\* tự động suy biến thành tìm kiếm 4-connected. Và trên lưới 3×3 bên phải — với `s = (1,0)`, `g = (0,1)` và obstacle tại `(0,0)` — đoạn chéo thẳng dài √2 chạm đúng góc obstacle nên bị loại; path hợp lệ dài 2,0. Đây không phải bug mà là hệ quả trực tiếp của quy tắc no-corner-cutting.
 
 ### Slide 17 — Animation: A\* vs Theta\* (`theta.mp4`) *(8:45–8:59)*
 **[CUE 8:45 — bật `theta.mp4`, dài 14 giây; giữ frame cuối khi hết clip.]**
@@ -110,15 +110,13 @@ Câu hỏi tiếp theo là: làm sao vẫn giữ nguyên tính tối ưu trên l
 
 ---
 
----
-
 ## Phần 04: Jump Point Search (11:53–17:03)
 
 ### Slide 21 — Phần 04: JPS *(11:53–11:58)*
 *(Chuyển sang Phần 04 — JPS.)*
 
 ### Slide 22 — JPS — pruning đối xứng *(11:58–12:35)*
-Mình là Trần Minh Triết, phụ trách phần Jump Point Search (JPS). Vấn đề lớn nhất của A\* trên uniform grid là tính đối xứng: có rất nhiều thứ tự bước ngang/chéo khác nhau cho cùng một optimal cost, và A\* phải mở rộng hàng loạt ô trung gian để duyệt hết chúng.
+Mình là Trần Minh Triết, phụ trách phần Jump Point Search (JPS). Vấn đề lớn nhất của A\* trên uniform grid là tính đối xứng: có rất nhiều thứ tự bước ngang/chéo khác nhau cho cùng một optimal cost, và A\* phải mở rộng hàng loạt ô trung gian để xét lặp lại các tổ hợp đó.
 
 JPS loại bỏ sự đối xứng này bằng cách chỉ giữ **natural neighbor** và **forced neighbor** rồi prune toàn bộ phần còn lại, sau đó nhảy thẳng dọc theo hướng đi cho đến khi gặp một **jump point** hoặc goal. Theo đúng quy tắc **no-corner-cutting** của dự án, bước chéo không có forced neighbor; chỉ bước thẳng mới phát sinh forced neighbor (cả trực giao và chéo) khi obstacle chặn đường đi vòng tự nhiên.
 
@@ -140,7 +138,7 @@ Tuy nhiên, trên biểu đồ log-log có thể thấy lợi thế phụ thuộ
 ### Slide 26 — Ablation: cache & density *(14:20–15:40)*
 Có hai kết quả ablation rất đáng chú ý. Thứ nhất là **online jump cache**: bật cache giúp giảm khoảng **9,8%** số ô phải quét trên bản đồ room, nhưng lại làm **tăng runtime** trong Python (`p = 1,55 × 10⁻⁹`) do chi phí tạo tuple key và tra cứu dictionary, nên mặc định nhóm tắt cache.
 
-Thứ hai là thí nghiệm **obstacle density** từ 5% đến 40%: từ 5–30%, mật độ càng tăng thì số node mở rộng và thời gian càng tăng. Riêng điểm 40% trông như nhanh hơn hẳn là do hiệu ứng **percolation** khiến connected component chứa start–goal co lại, kéo median path cost giảm từ 41,4 xuống 19,0. Vì vậy luôn phải đọc runtime kèm path length.
+Thứ hai là thí nghiệm **obstacle density** từ 5% đến 40%: từ 5–30%, mật độ càng tăng thì số node mở rộng và thời gian càng tăng. Riêng điểm 40% cho thấy mức tăng tốc biểu kiến do hiệu ứng **percolation** khiến connected component chứa start–goal co lại, kéo median path cost giảm từ 41,4 xuống 19,0. Vì vậy luôn phải đọc runtime kèm path length.
 
 ### Slide 27 — Kết luận phần JPS *(15:40–17:03)*
 Tóm lại, JPS là thuật toán nhanh nhất trong bộ benchmark: 35 node so với 1.093 ở scenario minh họa, và vượt trội trên cả 70/70 scenario. Tuy nhiên lợi thế phụ thuộc vào map geometry, worst case vẫn là A\*, và bài học từ jump cache cho thấy phải luôn đo thực tế trên implementation cụ thể.
@@ -175,7 +173,7 @@ Clip minh họa một seed duy nhất (seed 0) của informed ACO với `β = 2,
 ### Slide 33 — ACO naive vs informed *(19:22–20:10)*
 Kết quả trên 70 scenario TEST (30 seed, budget 500 ms) cho thấy sự khác biệt rất rõ:
 - **ACO naive** chỉ đạt **1,4%** thành công (30/2.100 run, 0% trên maze).
-- **ACO-Octile (β=8)** khá hơn một chút nhưng vẫn chỉ đạt **19,7%**.
+- **ACO-Octile (β=8)** cải thiện phần nào nhưng vẫn chỉ đạt **19,7%**.
 - **ACO-Dijkstra (β=8)** đạt **98,6%** (100% trên room, 96,7% trên maze) với median gap chỉ **0,24%**.
 
 Điểm rất đáng chú ý là trường hợp thất bại duy nhất (0/30 run) nằm ở **`maze512-1-0` scenario 9**. Nguyên nhân không phải do budget hay potential, mà vì chính optimal path dài tới **4.288 ô**, vượt quá `step_limit = 4.160` trong cài đặt ACO. Vì vậy mình nhấn mạnh lại: báo cáo luôn tách bạch pure ACO và hybrid informed ACO.
@@ -191,7 +189,7 @@ Bên phải là đo peak memory bằng subprocess độc lập: Python interpret
 ### Slide 36 — Kết luận phần ACO *(21:30–22:31)*
 Tóm lại, pure ACO không cạnh tranh được ở quy mô này (1,4% thành công), và biến thể informed chỉ thực sự mạnh khi được cung cấp exact potential — tức là đã trở thành hybrid A\*–ACO. Theo đúng tinh thần No Free Lunch, ta không thể khẳng định một thuật toán duy nhất luôn tối ưu trong mọi trường hợp; mọi kết luận phải gắn rõ với bài toán, thông tin đầu vào và metric đo lường.
 
-Mời bạn Lê Quang Minh chốt lại phần kết luận tổng quát.
+Tiếp theo, bạn Lê Quang Minh sẽ trình bày phần kết luận tổng quát.
 
 ---
 

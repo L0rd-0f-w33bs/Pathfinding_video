@@ -546,7 +546,7 @@ def main():
              image=ASSETS / "theory_astar.png", image_fit=(7.6, 4.45),
              caption="f(n) = g(n) + h(n) · S(0,3) → n(2,2) → G(5,1)")
     add_callout(s, "A* là baseline để tính optimality gap.")
-    add_notes(s, "Trương Minh Sơn · 2:15–2:50 · A*: f = g + h, open/closed, lazy deletion.")
+    add_notes(s, "Trương Minh Sơn · 2:15–2:50 · A*: f = g + h, open/closed, lazy deletion; minh họa theory_astar.png.")
 
     # 06 — A* octile
     s = new_slide(prs, "Octile heuristic & tie-break", speaker=SPEAKERS["son"])
@@ -608,9 +608,9 @@ def main():
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Kết luận A*", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              bullets=[
                  "Tối ưu, dễ cài đặt, làm **chuẩn tính optimality gap**.",
-                 "Tổng quát và dễ kiểm chứng, nhưng expanded nhiều hơn JPS.",
+                 "Tổng quát và dễ kiểm chứng, nhưng mở rộng nhiều node hơn JPS.",
                  "Phù hợp khi cần đảm bảo tối ưu tuyệt đối.",
-                 "Tối ưu lưới có cái giá rõ: mở rộng nhiều node trên vùng mở.",
+                 "Chi phí chính: duyệt nhiều node trên vùng mở rộng.",
              ], body_size=20)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Bản đồ minh họa", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              image=ASSETS / "map_astar.png", image_fit=(4.9, 4.9))
@@ -631,7 +631,7 @@ def main():
              image=ASSETS / "theory_theta.png", image_fit=(7.8, 4.45),
              caption="Shortcut p → s' ngắn hơn khi supercover LOS hợp lệ.")
     add_callout(s, "Cùng bản đồ: A* cost 92,01 · Theta* cost 87,97.")
-    add_notes(s, "Lê Quang Minh · 6:40–7:30 · Theta*: PATH1/PATH2, Euclidean; so sánh map A* vs Theta*.")
+    add_notes(s, "Lê Quang Minh · 6:40–7:30 · Theta*: PATH1/PATH2, Euclidean; minh họa theory_theta.png.")
 
     # 12 — Supercover LOS
     s = new_slide(prs, "Supercover LOS — 4 quy tắc", speaker=SPEAKERS["minh"])
@@ -721,7 +721,7 @@ def main():
              caption="Đi thẳng có forced neighbor · đi chéo có 0 forced neighbor.",
              label_w=5.1)
     add_callout(s, "JPS = A* trên một jump-point graph đã nén.")
-    add_notes(s, "Trần Minh Triết · 11:53–12:35 · JPS: symmetry, natural/forced, jump point.")
+    add_notes(s, "Trần Minh Triết · 11:53–12:35 · JPS: symmetry, natural/forced, jump point; minh họa theory_jps.png.")
 
     # 18 — JPS jump point/proof
     s = new_slide(prs, "Jump point, proof & complexity", speaker=SPEAKERS["triet"])
@@ -797,7 +797,7 @@ def main():
              caption="Xác suất chọn cạnh và 4 bước trong mỗi vòng lặp.",
              label_w=4.3)
     add_callout(s, "ACO không có expanded node; dùng evaluations.")
-    add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 17:03–17:50 · ACO: τ^α η^β, cycle, pheromone.")
+    add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 17:03–17:50 · ACO: τ^α η^β, cycle, pheromone; minh họa theory_aco.png.")
 
     # 24 — ACO naive
     s = new_slide(prs, "ACO naive & ý nghĩa hội tụ", speaker=SPEAKERS["tuan"])
@@ -812,7 +812,7 @@ def main():
     add_text(s, 10.75, 4.05, 7.55, 1.45, "η = 1 / (1 + d)", size=46, color=BLUE_DARK, bold=True, font=FONT_BOLD, align=PP_ALIGN.CENTER)
     add_text(s, 10.90, 5.65, 7.25, 1.15, "d = octile distance tới goal", size=27, color=GRAY, align=PP_ALIGN.CENTER)
     add_text(s, 10.90, 7.10, 7.25, 0.85, "Trước path đầu tiên: gần random walk", size=20, color=GRAY, align=PP_ALIGN.CENTER)
-    add_callout(s, "Budget hữu hạn: câu hỏi là chất lượng trong 500 ms.", size=19)
+    add_callout(s, "Thông tin hướng dẫn quá yếu ở quy mô lớn: 500 ms chỉ đủ kiểm chứng bản chất heuristic.", size=18.5)
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 17:50–18:30 · ACO naive: scale-dependence, complexity, convergence.")
 
     # 25 — informed ACO
@@ -828,7 +828,7 @@ def main():
     add_text(s, 10.70, 4.25, 7.65, 1.25, "η = 1 / (1 + c + h(v) − h(u))", size=32, color=ORANGE_DARK, bold=True, font=FONT_BOLD, align=PP_ALIGN.CENTER)
     add_text(s, 10.90, 5.80, 7.25, 0.9, "h = octile hoặc exact Dijkstra", size=24, color=GRAY, align=PP_ALIGN.CENTER)
     add_text(s, 10.90, 7.10, 7.25, 0.85, "Move trên optimal path: delta = 0", size=20, color=GRAY, align=PP_ALIGN.CENTER)
-    add_callout(s, "Clip tiếp theo: β=2,5, seed 0, 13 vòng — một seed minh họa.", size=18.5)
+    add_callout(s, "Clip tiếp theo (seed 0, β=2,5, 13 vòng) minh họa quá trình cải thiện best-so-far cost.", size=18.5)
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 18:30–19:10 · Informed ACO; Dijkstra potential; hybrid.")
 
     # 26 — animation ACO
