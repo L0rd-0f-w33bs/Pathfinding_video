@@ -610,7 +610,7 @@ def main():
                  "Tối ưu, dễ cài đặt, làm **chuẩn tính optimality gap**.",
                  "Tổng quát và dễ kiểm chứng, nhưng expanded nhiều hơn JPS.",
                  "Phù hợp khi cần đảm bảo tối ưu tuyệt đối.",
-                 "Tiếp theo: nếu cho phép **any-angle**?",
+                 "Tối ưu lưới có cái giá rõ: mở rộng nhiều node trên vùng mở.",
              ], body_size=20)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Bản đồ minh họa", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              image=ASSETS / "map_astar.png", image_fit=(4.9, 4.9))
@@ -703,7 +703,7 @@ def main():
              ], body_size=20)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Theta* map", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              image=ASSETS / "map_theta_theta.png", image_fit=(4.9, 4.9))
-    add_callout(s, "Tiếp theo: JPS giữ lưới tối ưu nhưng giảm số node.")
+    add_callout(s, "Theta* đánh đổi tốc độ và đảm bảo tối ưu để đổi lấy quỹ đạo any-angle mượt hơn.", size=19)
     add_notes(s, "Lê Quang Minh · 10:35–11:53 · Kết luận Theta*; chuyển sang JPS.")
 
     build_section(prs, 4, "JPS", "Pruning đối xứng, jump point và tối ưu trên lưới.", 4)
@@ -779,7 +779,7 @@ def main():
              ], body_size=19.5)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="JPS map", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              image=ASSETS / "map_jps_jps.png", image_fit=(4.9, 4.9))
-    add_callout(s, "Tiếp theo: ACO và metaheuristic search.")
+    add_callout(s, "JPS chứng minh tối ưu hóa đúng cấu trúc đồ thị mang lại speedup lớn mà không hy sinh optimality.", size=18.5)
     add_notes(s, "Trần Minh Triết · 15:40–17:03 · Kết luận JPS; chuyển sang ACO.")
 
     build_section(prs, 5, "ACO", "Ant Colony Optimization và biến thể informed ACO.", 5)
@@ -882,7 +882,7 @@ def main():
              ], body_size=19.0)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="ACO map", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              image=ASSETS / "map_aco.png", image_fit=(4.9, 4.9))
-    add_callout(s, "Mời Lê Quang Minh chốt phần tổng kết.", size=19)
+    add_callout(s, "Chất lượng ACO trên lưới lớn phụ thuộc vào thông tin dẫn hướng nhiều hơn số lượng ant.", size=19)
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 21:30–22:31 · Kết luận ACO; chuyển sang Minh.")
 
     build_section(prs, 6, "Kết luận", "So sánh bốn thuật toán, giới hạn và hướng phát triển.", 6)
