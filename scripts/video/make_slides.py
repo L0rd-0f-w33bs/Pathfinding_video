@@ -896,7 +896,7 @@ def main():
                  "Pure ACO yếu (1,4%); informed β=8 đạt **98,6%**, gap **0,24%**.",
                  "Cần đo đủ: cost, gap, runtime, expanded/evals, success, memory.",
              ], body_size=17.0)
-    add_callout(s, "Không có thuật toán nào thắng mọi nơi.", size=20)
+    add_callout(s, "Không có thuật toán nào tối ưu trong mọi trường hợp.", size=20)
     add_source(s, "Hình: main.csv (không gồm ACO) · ACO: aco_informed_dijkstra_beta8.csv")
     add_notes(s, "Lê Quang Minh · 22:31–22:55 · Tổng hợp 4 thuật toán; hình chính không gồm ACO.")
 

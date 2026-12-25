@@ -52,7 +52,7 @@ Câu hỏi tiếp theo là: làm sao vẫn giữ nguyên tính tối ưu trên l
 *(Chuyển sang Phần 06 — Kết luận.)*
 
 ### Slide 38 — Kết luận tổng quát *(22:35–22:55)*
-Nhìn lại toàn bộ benchmark, không có một thuật toán nào thắng tuyệt đối trên mọi tiêu chí:
+Nhìn lại toàn bộ benchmark, không có một thuật toán nào tối ưu trên mọi tiêu chí:
 - **A\* và JPS** đều tối ưu trên 70/70 scenario; trong đó JPS nhanh hơn rõ rệt (median speedup **16,63×**), nhưng mức lợi thế phụ thuộc mạnh vào map geometry.
 - **Theta\*** tạo ra any-angle path ngắn hơn khoảng **4,5%** theo median, đánh đổi bằng chi phí LOS và không có đảm bảo tối ưu toàn cục.
 - **ACO thuần** rất yếu trên bản đồ lớn (**1,4%** thành công), chỉ bản **informed ACO với Dijkstra potential (β=8)** mới đạt **98,6%** thành công và gap **0,24%**.

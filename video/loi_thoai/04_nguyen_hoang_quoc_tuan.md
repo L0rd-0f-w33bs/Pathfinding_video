@@ -51,6 +51,6 @@ Bên trái là đường cong hội tụ trên `16room_000[0]` (10 seed): dải 
 Bên phải là đo peak memory bằng subprocess độc lập: Python interpreter kèm bản đồ chiếm khoảng 19,2 MiB; các thuật toán A\*, Theta\*, JPS hầu như không tăng thêm đáng kể, còn ACO-Dijkstra thêm đúng **2,0 MiB** cho mảng cost-to-go `512×512` kiểu double 8-byte.
 
 ### Slide 36 — Kết luận phần ACO *(21:30–22:31)*
-Tóm lại, pure ACO không cạnh tranh được ở quy mô này (1,4% thành công), và biến thể informed chỉ thực sự mạnh khi được cung cấp exact potential — tức là đã trở thành hybrid A\*–ACO. Theo đúng tinh thần No Free Lunch, ta không thể khẳng định một thuật toán duy nhất luôn thắng; mọi kết luận phải gắn rõ với bài toán, thông tin đầu vào và metric đo lường.
+Tóm lại, pure ACO không cạnh tranh được ở quy mô này (1,4% thành công), và biến thể informed chỉ thực sự mạnh khi được cung cấp exact potential — tức là đã trở thành hybrid A\*–ACO. Theo đúng tinh thần No Free Lunch, ta không thể khẳng định một thuật toán duy nhất luôn tối ưu trong mọi trường hợp; mọi kết luận phải gắn rõ với bài toán, thông tin đầu vào và metric đo lường.
 
 Mời bạn Lê Quang Minh chốt lại phần kết luận tổng quát.

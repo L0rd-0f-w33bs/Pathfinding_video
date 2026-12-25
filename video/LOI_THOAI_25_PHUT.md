@@ -189,7 +189,7 @@ Bên trái là đường cong hội tụ trên `16room_000[0]` (10 seed): dải 
 Bên phải là đo peak memory bằng subprocess độc lập: Python interpreter kèm bản đồ chiếm khoảng 19,2 MiB; các thuật toán A\*, Theta\*, JPS hầu như không tăng thêm đáng kể, còn ACO-Dijkstra thêm đúng **2,0 MiB** cho mảng cost-to-go `512×512` kiểu double 8-byte.
 
 ### Slide 36 — Kết luận phần ACO *(21:30–22:31)*
-Tóm lại, pure ACO không cạnh tranh được ở quy mô này (1,4% thành công), và biến thể informed chỉ thực sự mạnh khi được cung cấp exact potential — tức là đã trở thành hybrid A\*–ACO. Theo đúng tinh thần No Free Lunch, ta không thể khẳng định một thuật toán duy nhất luôn thắng; mọi kết luận phải gắn rõ với bài toán, thông tin đầu vào và metric đo lường.
+Tóm lại, pure ACO không cạnh tranh được ở quy mô này (1,4% thành công), và biến thể informed chỉ thực sự mạnh khi được cung cấp exact potential — tức là đã trở thành hybrid A\*–ACO. Theo đúng tinh thần No Free Lunch, ta không thể khẳng định một thuật toán duy nhất luôn tối ưu trong mọi trường hợp; mọi kết luận phải gắn rõ với bài toán, thông tin đầu vào và metric đo lường.
 
 Mời bạn Lê Quang Minh chốt lại phần kết luận tổng quát.
 
@@ -201,7 +201,7 @@ Mời bạn Lê Quang Minh chốt lại phần kết luận tổng quát.
 *(Chuyển sang Phần 06 — Kết luận.)*
 
 ### Slide 38 — Kết luận tổng quát *(22:35–22:55)*
-Nhìn lại toàn bộ benchmark, không có một thuật toán nào thắng tuyệt đối trên mọi tiêu chí:
+Nhìn lại toàn bộ benchmark, không có một thuật toán nào tối ưu trên mọi tiêu chí:
 - **A\* và JPS** đều tối ưu trên 70/70 scenario; trong đó JPS nhanh hơn rõ rệt (median speedup **16,63×**), nhưng mức lợi thế phụ thuộc mạnh vào map geometry.
 - **Theta\*** tạo ra any-angle path ngắn hơn khoảng **4,5%** theo median, đánh đổi bằng chi phí LOS và không có đảm bảo tối ưu toàn cục.
 - **ACO thuần** rất yếu trên bản đồ lớn (**1,4%** thành công), chỉ bản **informed ACO với Dijkstra potential (β=8)** mới đạt **98,6%** thành công và gap **0,24%**.
