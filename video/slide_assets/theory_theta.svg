@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 560" font-family="Inter, DejaVu Sans, sans-serif">
+  <rect width="576" height="560" fill="#FFFFFF" rx="12"/>
+  <text x="288" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#545454">PATH 1 (lưới) vs PATH 2 (LOS shortcut)</text>
+  <text x="288" y="66" text-anchor="middle" font-size="15" fill="#8C9296">So sánh trực tiếp chi phí khi parent(s) nhìn thấy s'</text>
+
+  <rect x="48" y="86" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="144" y="86" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="240" y="86" width="96" height="96" fill="#4A5157" stroke="#CFD4D8" stroke-width="2"/><rect x="336" y="86" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="432" y="86" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="48" y="182" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="144" y="182" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="240" y="182" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="336" y="182" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="432" y="182" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="48" y="278" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="144" y="278" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="240" y="278" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="336" y="278" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="432" y="278" width="96" height="96" fill="#4A5157" stroke="#CFD4D8" stroke-width="2"/><rect x="48" y="374" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="144" y="374" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="240" y="374" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="336" y="374" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/><rect x="432" y="374" width="96" height="96" fill="#FAFBFC" stroke="#CFD4D8" stroke-width="2"/>
+
+  <!-- PATH 1: p -> s -> s' -->
+  <polyline points="192.0,326.0 288.0,326.0 384.0,230.0"
+            fill="none" stroke="#0081CC" stroke-width="5.5" stroke-dasharray="10,7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- PATH 2: direct p -> s' -->
+  <line x1="192.0" y1="326.0" x2="384.0" y2="230.0"
+        stroke="#2E6417" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Nodes -->
+  <circle cx="192.0" cy="326.0" r="22" fill="#CC7A00" />
+  <text x="192.0" y="332.0" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">p</text>
+
+  <circle cx="288.0" cy="326.0" r="22" fill="#0081CC" />
+  <text x="288.0" y="332.0" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">s</text>
+
+  <circle cx="384.0" cy="230.0" r="22" fill="#2E6417" />
+  <text x="384.0" y="236.0" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">s'</text>
+
+  <!-- Node subtitle tags -->
+  <text x="192.0" y="368.0" text-anchor="middle" font-size="14" font-weight="600" fill="#CC7A00">parent(s)</text>
+
+  <!-- Cost pills -->
+  <rect x="48" y="486" width="230" height="54" rx="10" fill="#CAF5F7" stroke="#0081CC" stroke-width="1.5"/>
+  <text x="163" y="510" text-anchor="middle" font-size="15" font-weight="700" fill="#0081CC">PATH 1: p → s → s'</text>
+  <text x="163" y="530" text-anchor="middle" font-size="14" fill="#545454">cost = 1 + √2 ≈ 2,41</text>
+
+  <rect x="298" y="486" width="230" height="54" rx="10" fill="#D9F4CD" stroke="#2E6417" stroke-width="1.5"/>
+  <text x="413" y="510" text-anchor="middle" font-size="15" font-weight="700" fill="#2E6417">PATH 2: p → s' (LOS ✓)</text>
+  <text x="413" y="530" text-anchor="middle" font-size="14" fill="#545454">cost = √5 ≈ 2,24 (ngắn hơn)</text>
+</svg>

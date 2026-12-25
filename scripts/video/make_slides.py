@@ -542,9 +542,9 @@ def main():
                  "Open list (min-heap), closed set và lazy deletion.",
                  "Tie-break: ưu tiên h nhỏ hơn khi f bằng nhau.",
              ], body_size=19.5)
-    add_card(s, 10.19, 2.95, 8.69, 5.90, label="Map minh họa", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
-             image=ASSETS / "map_astar.png", image_fit=(5.2, 4.2),
-             caption="16room_000[0] · 1.093 expanded · cost 92,01")
+    add_card(s, 10.19, 2.95, 8.69, 5.90, label="Minh họa f = g + h", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
+             image=ASSETS / "theory_astar.png", image_fit=(7.6, 4.45),
+             caption="f(n) = g(n) + h(n) · S(0,3) → n(2,2) → G(5,1)")
     add_callout(s, "A* là baseline để tính optimality gap.")
     add_notes(s, "Trương Minh Sơn · 2:15–2:50 · A*: f = g + h, open/closed, lazy deletion.")
 
@@ -627,10 +627,9 @@ def main():
                  "**PATH 2:** shortcut parent(s) → s' nếu LOS.",
                  "Heuristic Euclidean; không nhận octile override.",
              ], body_size=19.5)
-    add_card(s, 10.19, 2.95, 4.25, 5.90, label="A*", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
-             image=ASSETS / "map_theta_astar.png", image_fit=(3.7, 3.7))
-    add_card(s, 14.62, 2.95, 4.25, 5.90, label="Theta*", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
-             image=ASSETS / "map_theta_theta.png", image_fit=(3.7, 3.7))
+    add_card(s, 10.19, 2.95, 8.69, 5.90, label="PATH 1 vs PATH 2", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
+             image=ASSETS / "theory_theta.png", image_fit=(7.8, 4.45),
+             caption="Shortcut p → s' ngắn hơn khi supercover LOS hợp lệ.")
     add_callout(s, "Cùng bản đồ: A* cost 92,01 · Theta* cost 87,97.")
     add_notes(s, "Lê Quang Minh · 6:40–7:30 · Theta*: PATH1/PATH2, Euclidean; so sánh map A* vs Theta*.")
 
@@ -717,9 +716,10 @@ def main():
                  "Chỉ mở rộng **jump point** và goal.",
                  "Bước chéo no-corner-cutting: 0 forced neighbor.",
              ], body_size=19.5)
-    add_card(s, 10.19, 2.95, 8.69, 5.90, label="JPS map", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
-             image=ASSETS / "map_jps_jps.png", image_fit=(4.2, 4.2),
-             caption="Jump point (cam) và tia jump.")
+    add_card(s, 10.19, 2.95, 8.69, 5.90, label="Quy tắc pruning (no corner cutting)", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
+             image=ASSETS / "theory_jps.png", image_fit=(7.9, 4.45),
+             caption="Đi thẳng có forced neighbor · đi chéo có 0 forced neighbor.",
+             label_w=5.1)
     add_callout(s, "JPS = A* trên một jump-point graph đã nén.")
     add_notes(s, "Trần Minh Triết · 11:53–12:35 · JPS: symmetry, natural/forced, jump point.")
 
@@ -792,8 +792,10 @@ def main():
                  "Bay hơi và deposit theo best-so-far path.",
                  "Bảng pheromone thưa + lazy evaporation.",
              ], body_size=19.5)
-    add_card(s, 10.19, 2.95, 8.69, 5.90, label="ACO map", label_bg=LIGHT_RED, label_fg=RED_DARK,
-             image=ASSETS / "map_aco.png", image_fit=(4.4, 4.4))
+    add_card(s, 10.19, 2.95, 8.69, 5.90, label="Chọn cạnh & vòng lặp ACO", label_bg=LIGHT_RED, label_fg=RED_DARK,
+             image=ASSETS / "theory_aco.png", image_fit=(7.9, 4.45),
+             caption="Xác suất chọn cạnh và 4 bước trong mỗi vòng lặp.",
+             label_w=4.3)
     add_callout(s, "ACO không có expanded node; dùng evaluations.")
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 17:03–17:50 · ACO: τ^α η^β, cycle, pheromone.")
 
