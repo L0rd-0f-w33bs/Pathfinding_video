@@ -1,45 +1,47 @@
 # Phần trình bày của Trần Minh Triết
 
-**Video:** Pathfinding — tổng 23:25 (trần 25:00).
+**Video:** Pathfinding — tổng ~23:25 (trần 25:00).
 
-**Phần phụ trách:** JPS.
+**Phần phụ trách:** JPS (Slide 21–27).
 
-**Mốc chính:** JPS 11:53–17:03; cue 13:10 (12s); kết luận phần JPS nằm cuối mục JPS.
+**Mốc chính:** JPS 11:53–17:03; cue animation 13:10 (`jps.mp4`, 12s).
 
-> Đọc các đoạn văn; các dòng `[CUE ...]` là ghi chú dựng, không đọc.
-> Clip animation ngắn hơn phần lời: khi clip hết, giữ frame cuối và tiếp tục nói.
-
----
-
-## 11:53–17:03 — Trần Minh Triết: Jump Point Search
-
-### Trước animation: 11:53–13:10
-
-Mình là Trần Minh Triết, phụ trách JPS. Ý tưởng của JPS là loại bỏ tính đối xứng của shortest path trên uniform grid. Trên lưới 8 hướng, nhiều thứ tự bước khác nhau có thể cho cùng một path; A\* vẫn mở rộng nhiều node trung gian để khám phá các thứ tự đó. JPS thay vì mở rộng từng ô, chỉ mở rộng các **jump point** — những ô mà tại đó path phải rẽ, hoặc là goal. Nó dựa trên predicted neighbor: natural neighbor và forced neighbor. Với bước thẳng, natural neighbor là ô đi thẳng; với bước chéo, natural neighbor là các ô cùng hướng. Forced neighbor xuất hiện khi có obstacle chặn đường detour tự nhiên. Các neighbour còn lại bị prune.
-
-Điểm quan trọng là nhóm cài JPS cho đúng movement model **no-corner-cutting**. Với quy tắc này, bước chéo đến một node không có forced neighbor; bước thẳng mới có forced neighbor theo chiều ngang. Nếu bỏ qua forced diagonal, JPS có thể trả path không tối ưu. Bộ test có một phản ví dụ 3×3 nhỏ cho trường hợp đó.
-
-### [CUE 13:10 — bật `jps.mp4`, dài 12 giây]
-
-Animation này đặt A\* bên trái và JPS bên phải, cùng bản đồ, cùng start/goal. Panel trái: A\* mở rộng 1.093 node. Panel phải: JPS chỉ mở rộng 35 node; các tia cam là các lần jump, các điểm cam là jump point. JPS vẫn trả cùng cost 92,01, tức là cùng path tối ưu với A\*, nhưng số node phải xử lý ít hơn rất nhiều. Lưu ý: animation này minh họa theo số node, không phải theo thời gian thực; runtime thật được báo trong bảng benchmark.
-
-### Sau animation: 13:22–17:03
-
-JPS có proof sketch: từ một optimal path, có thể tạo một canonical optimal path mà mọi turn đều là jump point. Nếu pruning rules đầy đủ — đặc biệt forced neighbor và forced diagonal — thì jump-point graph vẫn chứa optimal path. Vì vậy JPS là A\* trên một không gian tìm kiếm đã được nén.
-
-Độ phức tạp: gọi `|V_J|` là số jump point được sinh và `C_scan` là tổng số cell mỗi lần jump quét. Thời gian là `O(|V_J| log |V_J| + C_scan)`, bộ nhớ `O(|V_J|)`. Trong trường hợp xấu nhất, gần như mọi ô đều là jump point, JPS quay về `O(|E| log |V|)` như A\*. Trên các map có cấu trúc, `|V_J|` nhỏ hơn nhiều so với `|V|`; đó là nguồn gốc của speedup. Nhưng lợi thế phụ thuộc hình học: trên `maze512-1-0`, corridor rộng một ô, mỗi turn đều tạo jump point, median expansion ratio chỉ còn khoảng 3,6 lần; ngược lại, trên `maze512-32-0`, ratio lên tới hàng trăm, thậm chí hàng nghìn lần. Vì vậy báo cáo luôn so sánh theo map family và theo từng map, không gộp trung bình một cách mù quáng.
-
-Trong lần đo JPS riêng trên 70 scenario, JPS có median expanded 514,5 node so với 51.902,5 của A\*, median runtime 39,8 ms so với 604,3 ms, và median per-scenario speedup khoảng 16,63 lần. A\* và JPS đều khớp reference optimum 70/70. Đây là hai lần đo độc lập với main benchmark; báo cáo không lấy runtime của bảng này trừ bảng khác, mà so sánh trong cùng một run.
-
-Một ablation đáng chú ý là jump cache: cache giảm scanned cell khoảng 9,8% trên room map nhưng **runtime lại tăng** trong Python; paired test nghiêng về bản không cache, nên mặc định cache tắt. Bài học là phải đo trên implementation cụ thể.
-
-Một cảnh báo nữa là density scaling: ở 40%, percolation làm component chứa start–goal co lại, nên mọi thuật toán trông như nhanh hơn; đó không phải cải thiện thuật toán. Báo cáo luôn đọc runtime cùng path length.
-
-### Kết luận phần JPS
-
-JPS là thuật toán nhanh nhất trong benchmark này: trên scenario minh họa, 35 node so với 1.093; trên 70 scenario, lợi thế vẫn rất lớn. Nhưng lợi thế phụ thuộc cấu trúc map; worst case vẫn là A\*; cache dù giảm scanned cell lại chậm hơn trong Python. Bài học là luôn đo trên implementation và trên từng map family.
-
-Còn ACO thì sao? Một phương pháp metaheuristic có cạnh tranh được với các heuristic search này không? Mời bạn Nguyễn Hoàng Quốc Tuấn.
+> Đọc các đoạn lời thoại dưới từng slide; các dòng `[CUE ...]` là ghi chú dựng/chuyển slide, không đọc.
+> Khi clip animation kết thúc sớm hơn phần lời, giữ frame cuối và tiếp tục nói.
 
 ---
 
+## Phần 04: Jump Point Search (11:53–17:03)
+
+### Slide 21 — Phần 04: JPS *(11:53–11:58)*
+*(Chuyển sang Phần 04 — JPS.)*
+
+### Slide 22 — JPS — pruning đối xứng *(11:58–12:35)*
+Mình là Trần Minh Triết, phụ trách phần Jump Point Search (JPS). Vấn đề lớn nhất của A\* trên uniform grid là tính đối xứng: có rất nhiều thứ tự bước ngang/chéo khác nhau cho cùng một optimal cost, và A\* phải mở rộng hàng loạt ô trung gian để duyệt hết chúng.
+
+JPS loại bỏ sự đối xứng này bằng cách chỉ giữ **natural neighbor** và **forced neighbor** rồi prune toàn bộ phần còn lại, sau đó nhảy thẳng dọc theo hướng đi cho đến khi gặp một **jump point** hoặc goal. Theo đúng quy tắc **no-corner-cutting** của dự án, bước chéo không có forced neighbor; chỉ bước thẳng mới phát sinh forced neighbor (cả trực giao và chéo) khi obstacle chặn đường đi vòng tự nhiên.
+
+### Slide 23 — Jump point, proof & complexity *(12:35–13:10)*
+Một ô là jump point khi nó là goal, có forced neighbor, hoặc khi nhảy chéo mà một trong hai tia nhảy thẳng phụ tìm thấy jump point. Theo phác thảo chứng minh, mọi optimal path đều có thể biến đổi về dạng canonical optimal path mà các điểm rẽ đều là jump point; vì vậy JPS thực chất là A\* chạy trên một jump-point graph đã nén mà vẫn bảo toàn tính tối ưu. Nếu bỏ sót forced diagonal, thuật toán có thể mất tối ưu — nhóm có riêng một unit test 3×3 cho trường hợp này.
+
+Về độ phức tạp, JPS tốn `O(|V_J| log |V_J| + C_scan)` thời gian và `O(|V_J|)` bộ nhớ. Trong worst case (khi hầu hết mọi ô đều là jump point), độ phức tạp quay về ngang bằng A\*.
+
+### Slide 24 — Animation: A\* vs JPS (`jps.mp4`) *(13:10–13:22)*
+**[CUE 13:10 — bật `jps.mp4`, dài 12 giây; giữ frame cuối khi hết clip.]**
+
+Clip đặt A\* bên trái và JPS bên phải trên cùng `16room_000` scenario 0. A\* mở rộng 1.093 node, còn JPS chỉ mở rộng đúng **35 node** (15 jump point) nhưng vẫn tìm được cùng optimal path với cost 92,01. Các tia cam là các lần jump. Lưu ý clip minh họa theo tiến trình node chứ không theo thời gian thực; số runtime thật nằm trong slide benchmark ngay sau đây.
+
+### Slide 25 — JPS — ít node hơn, nhanh hơn *(13:22–14:20)*
+Trên toàn bộ 70 scenario TEST (JPS-focused run), JPS giảm median expanded node từ **51.902,5** xuống chỉ còn **514,5** (tỉ số paired median **109,4×**), và giảm median runtime từ 604,3 ms xuống 39,8 ms — tương đương median speedup **16,63×** với `p = 3,64 × 10⁻¹³`. Cả A\* và JPS đều đạt đúng reference optimum 70/70.
+
+Tuy nhiên, trên biểu đồ log-log có thể thấy lợi thế phụ thuộc mạnh vào cấu trúc bản đồ: trên mê cung hẹp `maze512-1-0`, mỗi chỗ rẽ đều là jump point nên expansion ratio chỉ khoảng 3,6×; ngược lại ở bản đồ thông thoáng như `maze512-32-0`, ratio vượt hơn 1.400×.
+
+### Slide 26 — Ablation: cache & density *(14:20–15:40)*
+Có hai kết quả ablation rất đáng chú ý. Thứ nhất là **online jump cache**: bật cache giúp giảm khoảng **9,8%** số ô phải quét trên bản đồ room, nhưng lại làm **tăng runtime** trong Python (`p = 1,55 × 10⁻⁹`) do chi phí tạo tuple key và tra cứu dictionary, nên mặc định nhóm tắt cache.
+
+Thứ hai là thí nghiệm **obstacle density** từ 5% đến 40%: từ 5–30%, mật độ càng tăng thì số node mở rộng và thời gian càng tăng. Riêng điểm 40% trông như nhanh hơn hẳn là do hiệu ứng **percolation** khiến connected component chứa start–goal co lại, kéo median path cost giảm từ 41,4 xuống 19,0. Vì vậy luôn phải đọc runtime kèm path length.
+
+### Slide 27 — Kết luận phần JPS *(15:40–17:03)*
+Tóm lại, JPS là thuật toán nhanh nhất trong bộ benchmark: 35 node so với 1.093 ở scenario minh họa, và vượt trội trên cả 70/70 scenario. Tuy nhiên lợi thế phụ thuộc vào map geometry, worst case vẫn là A\*, và bài học từ jump cache cho thấy phải luôn đo thực tế trên implementation cụ thể.
+
+Tiếp theo, liệu một metaheuristic như ACO có cạnh tranh được với các thuật toán heuristic search này không? Mời bạn Nguyễn Hoàng Quốc Tuấn trình bày.

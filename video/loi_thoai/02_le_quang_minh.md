@@ -1,59 +1,68 @@
 # Phần trình bày của Lê Quang Minh
 
-**Video:** Pathfinding — tổng 23:25 (trần 25:00).
+**Video:** Pathfinding — tổng ~23:25 (trần 25:00).
 
-**Phần phụ trách:** Theta* + LOS và kết luận tổng quát.
+**Phần phụ trách:** Theta\* & LOS (Slide 14–20) và Kết luận tổng quát (Slide 37–40).
 
-**Mốc chính:** Theta* 6:40–11:53; cue 8:45 (14s); kết luận phần Theta* nằm cuối mục Theta*; kết luận tổng quát 22:31–23:25.
+**Mốc chính:** Theta\* 6:40–11:53; cue animation 8:45 (`theta.mp4`, 14s); Kết luận tổng quát 22:31–23:25.
 
-> Đọc các đoạn văn; các dòng `[CUE ...]` là ghi chú dựng, không đọc.
-> Clip animation ngắn hơn phần lời: khi clip hết, giữ frame cuối và tiếp tục nói.
-
----
-
-## 6:40–11:53 — Lê Quang Minh: Theta\* và line of sight
-
-### Trước animation: 6:40–8:45
-
-Mình là Lê Quang Minh, phụ trách Theta\* và LOS. Theta\* mở rộng A\* bằng ý tưởng: nếu node hiện tại `s` có parent `p`, và `p` nhìn thấy một neighbour `s'` qua một đoạn thẳng không đi qua obstacle, thì có thể nối thẳng `p → s'` thay vì đi qua `s`. Trong code, mỗi neighbour được xét hai phương án: PATH 1 là bước lưới `s → s'`; PATH 2 là shortcut `p → s'` nếu LOS hợp lệ. Phương án nào cho `g` nhỏ hơn thì cập nhật parent.
-
-Heuristic của Theta\* là Euclidean. Euclidean admissible trong không gian any-angle, nhưng yếu hơn octile trên lưới; vì vậy Theta\* có thể mở rộng nhiều node hơn A\* ngay cả trước khi tính phí LOS. Code cố tình không nhận octile override, vì octile có thể overestimate một đoạn any-angle và như vậy không admissible.
-
-Điểm tinh tế nhất là **supercover LOS**. Có bốn quy tắc: hai đầu đều free; mọi ô mà đoạn thẳng đi qua hoặc chạm vào đều phải free; nếu đoạn thẳng chạm vào góc của một obstacle cell thì LOS bị từ chối; nếu chỉ đi qua giao điểm của bốn ô free thì LOS hợp lệ. Quy tắc thứ ba là bảo thủ, nhưng nếu hiểu sai — từ chối mọi góc — thì mọi bước chéo đơn vị cũng bị loại, và Theta\* âm thầm suy biến thành search 4-connected. Trong code, nhóm kiểm tra xem góc bị chạm có thuộc obstacle cell hay không, chứ không chỉ kiểm tra “có góc hay không”.
-
-Cần nhớ: Theta\* không có global optimality guarantee. Nó chỉ xét shortcut theo parent và đóng node mà không mở lại, nên không được gọi là “tối ưu any-angle”. Nhóm có một phản ví dụ 3×3 cho quy tắc LOS bảo thủ.
-
-### [CUE 8:45 — bật `theta.mp4`, dài 14 giây]
-
-Trong animation, hai panel là A\* và Theta\* trên cùng bản đồ, cùng start/goal. Panel trái là path lưới của A\*; panel phải là path any-angle của Theta\*, nối các waypoint bằng đoạn thẳng. Số expanded của Theta\* gần A\* — 1.208 so với 1.093 — nhưng nó gọi LOS 4.608 lần. Phần sau của clip là phản ví dụ 3×3: đoạn chéo thẳng từ `(1,0)` tới `(0,1)` có cost √2, nhưng nó đi đúng qua góc obstacle `(0,0)`, nên supercover LOS trả `false`. Đường hợp lệ phải đi vòng qua `(1,1)`, cost 2,0.
-
-### Sau animation: 8:59–11:53
-
-Phản ví dụ này không phải bug. Với no-corner-cutting, đường √2 bị loại; đường cost 2,0 mới là optimum đúng. Quy tắc bảo thủ đánh đổi một shortcut ngắn hơn để giữ path hợp lệ. Ngay cả với LOS ít bảo thủ hơn, Theta\* vẫn không có global optimality guarantee vì nó chỉ cập nhật shortcut theo parent.
-
-Về độ phức tạp, Theta\* vẫn là `O(|V| log |V| + |V|·L)` thời gian nếu tính phí LOS cho mỗi đoạn dài `L`, và `O(|V|)` bộ nhớ. Trong thực tế, số expanded node của Theta\* gần A\*, nên chênh lệch runtime chủ yếu đến từ LOS check. Đó là lý do báo cáo nói Theta\* chậm hơn khoảng 4,4–5,5 lần so với A\* trên hai map family, chứ không phải vì nó mở rộng nhiều node hơn một cách đáng kể.
-
-Kết quả chính: Theta\* trả path ngắn hơn A\* trong 60/70 scenario; median optimality gap tổng thể là −4,53% so với A\*. Gap âm không có nghĩa Theta\* “tốt hơn” A\* trên cùng một search space; nó chỉ có nghĩa path any-angle ngắn hơn path lưới. Đổi lại, Theta\* mất tính tối ưu toàn cục, mất thêm chi phí LOS, và phụ thuộc vào quy tắc LOS. Nếu ứng dụng cần path mượt, ít rẽ, hoặc cần “any-angle” thì Theta\* là một đánh đổi hợp lý. Nếu cần path lưới tối ưu chắc chắn thì A\* hoặc JPS phù hợp hơn.
-
-Về validation, code kiểm tra LOS cho từng segment; test có case đi xuyên obstacle, chạm góc obstacle và đi qua bốn ô free.
-
-### Kết luận phần Theta\*
-
-Theta\* cho path ngắn hơn khoảng 4,5% trên median, nhưng trả giá bằng LOS cost và mất global optimality guarantee. Quy tắc supercover LOS rất quan trọng: nếu quy tắc sai, hoặc Theta\* mất any-angle, hoặc path trở nên không hợp lệ. Mình xem Theta\* là lựa chọn cho ứng dụng cần path mượt/any-angle; nếu cần tối ưu lưới chặt thì không phải công cụ phù hợp.
-
-Câu hỏi tiếp theo là: nếu vẫn giữ path lưới tối ưu, làm sao giảm số node phải mở rộng? Đó là bài toán của JPS. Mời bạn Trần Minh Triết.
+> Đọc các đoạn lời thoại dưới từng slide; các dòng `[CUE ...]` là ghi chú dựng/chuyển slide, không đọc.
+> Khi clip animation kết thúc sớm hơn phần lời, giữ frame cuối và tiếp tục nói.
 
 ---
 
+## Phần 03: Theta\* và line of sight (6:40–11:53)
 
+### Slide 14 — Phần 03: Theta\* & LOS *(6:40–6:45)*
+*(Chuyển sang Phần 03 — Theta\* & LOS.)*
 
-## 22:31–23:25 — Lê Quang Minh: Kết luận tổng quát
+### Slide 15 — Theta\* — any-angle path *(6:45–7:30)*
+Mình là Lê Quang Minh, phụ trách phần Theta\* và LOS. Theta\* mở rộng A\* bằng ý tưởng any-angle: nếu `parent(s)` nhìn thẳng tới neighbour `s'` mà không vướng obstacle, thuật toán có thể nối tắt thẳng `parent(s) → s'`. Như vậy, mỗi neighbour được xét hai phương án: **PATH 1** là bước lưới thông thường `s → s'`, còn **PATH 2** là đường tắt `parent(s) → s'` khi có line of sight.
 
-Mình xin chốt phần tổng kết của nhóm.
+Vì không gian tìm kiếm là any-angle, Theta\* bắt buộc dùng Euclidean heuristic. Mã nguồn chủ động không cho ghi đè bằng octile distance, vì octile có thể overestimate một đoạn đi thẳng và làm mất tính admissible. Nhìn hai bản đồ bên phải: cùng start/goal trên `16room_000[0]`, A\* cho cost 92,01 trong khi Theta\* rút xuống còn 87,97.
 
-Thông điệp cuối cùng: không có thuật toán nào thắng mọi nơi. A\* và JPS bảo đảm tối ưu trên grid; Theta\* đổi ràng buộc để lấy any-angle path ngắn hơn nhưng trả giá bằng LOS; ACO thuần yếu trên lưới lớn, còn informed ACO chỉ cạnh tranh khi được cấp potential mạnh. Nhóm báo cáo đủ cost, gap, runtime, expanded/evaluations, success rate và memory; mọi kết luận được đặt trong map family và metric cụ thể.
+### Slide 16 — Supercover LOS — 4 quy tắc *(7:30–8:45)*
+Điểm tinh tế nhất của cài đặt nằm ở **supercover LOS** với bốn quy tắc: hai endpoint phải free; mọi ô mà đoạn thẳng đi qua hoặc chạm vào đều phải free; nếu đoạn thẳng chạm góc của một obstacle cell thì trả `false` (lựa chọn bảo thủ); và nếu chỉ đi qua giao điểm của bốn ô free thì hợp lệ.
 
-Giới hạn: 10 scenario mỗi map, một máy, Python, ACO budget 500 ms, và chưa làm phần mở rộng 3D SPSO. Hướng phát triển gồm thêm GA/PSO, benchmark lớn hơn, implementation biên dịch, exact any-angle reference và potential tốt hơn cho ACO. Cảm ơn thầy/cô và các bạn đã theo dõi.
+Quy tắc thứ ba cần xử lý cẩn thận: nếu hiểu nhầm thành "từ chối mọi góc", toàn bộ bước chéo đơn vị sẽ bị loại và Theta\* âm thầm suy biến thành tìm kiếm 4-connected. Và trên lưới 3×3 bên phải — với `s = (1,0)`, `g = (0,1)` và obstacle tại `(0,0)` — đoạn chéo thẳng dài √2 chạm đúng góc obstacle nên bị loại; path hợp lệ dài 2,0. Đây không phải bug mà là hệ quả trực tiếp của quy tắc no-corner-cutting.
+
+### Slide 17 — Animation: A\* vs Theta\* (`theta.mp4`) *(8:45–8:59)*
+**[CUE 8:45 — bật `theta.mp4`, dài 14 giây; giữ frame cuối khi hết clip.]**
+
+Trên cùng một bản đồ, panel trái là đường đi theo lưới của A\* và panel phải là đường any-angle nối waypoint của Theta\*. Số expanded của Theta\* khá gần A\* (1.208 so với 1.093), nhưng nó phải gọi LOS tới **4.608 lần**. Đoạn cuối clip minh họa lại phản ví dụ 3×3: đoạn √2 bị từ chối vì chạm góc `(0,0)`, buộc path phải vòng qua `(1,1)` với cost 2,0.
+
+### Slide 18 — Theta\* — lợi ích và cái giá *(8:59–9:45)*
+Trên toàn bộ 70 scenario, Theta\* tìm được path ngắn hơn A\* ở **60/70** scenario (10 scenario hòa và không có scenario nào dài hơn), với median gap tổng thể là **−4,53%**. Cần nhấn mạnh: gap âm chỉ phản ánh việc any-angle path ngắn hơn grid path, không phải Theta\* "vượt tối ưu" trên cùng một search space. Đổi lại, thời gian chạy chậm hơn A\* khoảng **4,4–5,5 lần**.
+
+### Slide 19 — Độ phức tạp & validation *(9:45–10:35)*
+Độ phức tạp của Theta\* là `O(|V| log |V| + |V|·L)` thời gian (với `L` là chiều dài đoạn thẳng được kiểm tra LOS) và `O(|V|)` bộ nhớ. Vì số expanded khá sát A\*, chính chi phí LOS check là yếu tố chi phối runtime.
+
+Bên phải là hàm `update_vertex`: ở cả nhánh `PATH 2` lẫn `PATH 1`, thuật toán chỉ cập nhật `g[s']` và `parent[s']` khi ứng viên mới `c` thực sự nhỏ hơn `g[s']`. Bộ kiểm chứng độc lập cũng kiểm tra lại LOS cho từng đoạn thẳng trong path trả về (xuyên obstacle, chạm góc, và đi qua giao điểm 4 ô free).
+
+### Slide 20 — Kết luận phần Theta\* *(10:35–11:53)*
+Tóm lại, Theta\* rút ngắn đường đi khoảng 4,5% theo median nhờ any-angle segment, đổi lại chi phí kiểm tra LOS lớn và không có global optimality guarantee. Thuật toán phù hợp khi ứng dụng ưu tiên quỹ đạo mượt, ít góc rẽ; còn nếu cần đường đi tối ưu tuyệt đối trên lưới, ta nên chọn A\* hoặc JPS.
+
+Câu hỏi tiếp theo là: làm sao vẫn giữ nguyên tính tối ưu trên lưới nhưng cắt giảm mạnh số node mở rộng? Mời bạn Trần Minh Triết trình bày phần JPS.
 
 ---
 
+## Phần 06: Kết luận tổng quát (22:31–23:25)
+
+### Slide 37 — Phần 06: Kết luận *(22:31–22:35)*
+*(Chuyển sang Phần 06 — Kết luận.)*
+
+### Slide 38 — Kết luận tổng quát *(22:35–22:55)*
+Nhìn lại toàn bộ benchmark, không có một thuật toán nào thắng tuyệt đối trên mọi tiêu chí:
+- **A\* và JPS** đều tối ưu trên 70/70 scenario; trong đó JPS nhanh hơn rõ rệt (median speedup **16,63×**), nhưng mức lợi thế phụ thuộc mạnh vào map geometry.
+- **Theta\*** tạo ra any-angle path ngắn hơn khoảng **4,5%** theo median, đánh đổi bằng chi phí LOS và không có đảm bảo tối ưu toàn cục.
+- **ACO thuần** rất yếu trên bản đồ lớn (**1,4%** thành công), chỉ bản **informed ACO với Dijkstra potential (β=8)** mới đạt **98,6%** thành công và gap **0,24%**.
+
+Vì vậy, đánh giá phải dựa trên đầy đủ bộ metric: cost, gap, runtime, expanded/evaluations, success rate và peak memory.
+
+### Slide 39 — Giới hạn & hướng phát triển *(22:55–23:15)*
+Về giới hạn, nghiên cứu mới chạy 10 scenario mỗi map trên một máy bằng Python thuần; riêng `step_limit = 4.160` của ACO nhỏ hơn optimal path của `maze512-1-0[9]` (4.288 ô); Theta\* chưa có exact any-angle reference; và phần mở rộng 3D SPSO chưa được triển khai.
+
+Hướng phát triển tiếp theo là bổ sung GA/PSO trên benchmark rộng hơn, cài đặt bằng ngôn ngữ biên dịch để tách ảnh hưởng constant factor của Python, thêm exact any-angle reference (như visibility graph), và thiết kế potential hiệu quả hơn cho informed ACO.
+
+### Slide 40 — Cảm ơn! *(23:15–23:25)*
+Cảm ơn thầy/cô và các bạn đã theo dõi bài trình bày của nhóm mình!

@@ -501,7 +501,7 @@ def main():
     ]):
         x = 1.12 + i * 4.5
         add_card(s, x, 2.55, 4.25, 4.35, label=label, label_bg=bg, label_fg=fg, image=ASSETS / img_name, image_fit=(3.2, 3.2))
-    add_callout(s, "Cái gì tối ưu? Cái gì nhanh? Cái gì thực sự dùng được?", y=7.35, h=1.15, size=22)
+    add_callout(s, "Phương pháp nào tối ưu? Phương pháp nào nhanh? Phương pháp nào thực sự khả thi?", y=7.35, h=1.15, size=22)
     add_notes(s, "Trương Minh Sơn · 0:15–0:40 · Hook: cùng bản đồ, 4 thuật toán, 3 câu hỏi.")
 
     # 03 — Problem
@@ -510,8 +510,8 @@ def main():
              bullets=[
                  "Lưới **8-connected**: free/obstacle, start, goal.",
                  "Ngang/dọc cost **1**; chéo cost **√2**; **không cắt góc**.",
-                 "Path hợp lệ; cực tiểu hóa tổng cost.",
-                 "Theta* any-angle; ACO stochastic.",
+                 "Tìm path hợp lệ có tổng cost nhỏ nhất.",
+                 "Theta*: any-angle; ACO: stochastic.",
              ], body_size=19.5)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="No-corner-cutting", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              image=ASSETS / "los_board.png", image_fit=(4.2, 4.2),
@@ -522,10 +522,10 @@ def main():
     # 04 — Benchmark
     s = new_slide(prs, "Benchmark & metric", speaker=SPEAKERS["son"])
     cards = [
-        ("Dữ liệu", ["MovingAI: **7 map** 512×512.", "4 room + 3 maze.", "**70 scenario**, 10/map."], LIGHT_BLUE, BLUE_DARK),
+        ("Dữ liệu", ["MovingAI: **7 map** 512×512.", "4 room + 3 maze.", "**70 scenario** (10/map)."], LIGHT_BLUE, BLUE_DARK),
         ("Protocol", ["A*/Theta*/JPS: 1 run/scenario.", "ACO: **30 seed**, budget 500 ms.", "Median + IQR; kiểm định paired."], LIGHT_YELLOW, ORANGE_DARK),
-        ("Metric", ["Cost, gap vs A*.", "Runtime, expanded/evaluations.", "Success rate, peak memory."], LIGHT_GREEN, GREEN_DARK),
-        ("Độ tin cậy", ["**145 unit test**.", "A*/JPS khớp optimum **70/70**.", "Legal-path contract chung."], LIGHT_RED, RED_DARK),
+        ("Metric", ["Cost, gap so với A*.", "Runtime, expanded/evaluations.", "Success rate, peak memory."], LIGHT_GREEN, GREEN_DARK),
+        ("Độ tin cậy", ["**145 unit test**.", "A*/JPS khớp optimum **70/70**.", "Chung legal-path contract."], LIGHT_RED, RED_DARK),
     ]
     for i, (label, bullets, bg, fg) in enumerate(cards):
         add_card(s, 1.12 + i * 4.5, 2.92, 4.25, 3.95, label=label, label_bg=bg, label_fg=fg, bullets=bullets, body_size=17.5)
@@ -539,8 +539,8 @@ def main():
              bullets=[
                  "**f(n) = g(n) + h(n)**.",
                  "g: cost từ start; h: ước lượng tới goal.",
-                 "Open list = min-heap; closed set; lazy deletion.",
-                 "Tie-break: h nhỏ hơn khi f bằng nhau.",
+                 "Open list (min-heap), closed set và lazy deletion.",
+                 "Tie-break: ưu tiên h nhỏ hơn khi f bằng nhau.",
              ], body_size=19.5)
     add_card(s, 10.19, 2.95, 8.69, 5.90, label="Map minh họa", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              image=ASSETS / "map_astar.png", image_fit=(5.2, 4.2),
@@ -577,10 +577,10 @@ def main():
     s = new_slide(prs, "Vì sao A* tối ưu?", speaker=SPEAKERS["son"])
     add_card(s, 1.12, 2.82, 10.20, 6.02, label="Admissible + consistent", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              bullets=[
-                 "Admissible: octile **≤** chi phí thật.",
-                 "Consistent: **|h(u)−h(v)| ≤ c(u,v)**.",
-                 "Node pop có g cuối; mỗi node expanded **≤ 1 lần**.",
-                 "Lần đầu goal được pop: path tối ưu.",
+                 "Admissible: **h_octile(n) ≤ h*(n)**.",
+                 "Consistent: **|h(u) − h(v)| ≤ c(u, v)**.",
+                 "Node được pop có g cuối; expanded **≤ 1 lần**.",
+                 "Lần đầu pop goal → thu được optimal path.",
              ], body_size=21)
     add_card(s, 11.87, 2.82, 7.01, 6.02, label="Độ phức tạp", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK)
     add_text(s, 12.25, 3.75, 6.25, 1.15, "O(|E| log |V|)", size=40, color=BLUE_DARK, bold=True, font=FONT_BOLD, align=PP_ALIGN.CENTER)
@@ -594,22 +594,22 @@ def main():
     s = new_slide(prs, "A* — baseline tối ưu", speaker=SPEAKERS["son"])
     stats = [
         ("Reference", "70/70", "khớp optimal_distance", LIGHT_GREEN, GREEN_DARK),
-        ("Expanded", "1.093", "scenario 0", LIGHT_BLUE, BLUE_DARK),
-        ("Cost", "92,01", "scenario 0", LIGHT_YELLOW, ORANGE_DARK),
-        ("Gap", "0", "A* / JPS so với optimum", LIGHT_RED, RED_DARK),
+        ("Median exp.", "51.902,5", "trên 70 scenario TEST", LIGHT_BLUE, BLUE_DARK),
+        ("Median time", "576,4 ms", "main benchmark (Python)", LIGHT_YELLOW, ORANGE_DARK),
+        ("Optimality gap", "0", "trên cả 70/70 scenario", LIGHT_RED, RED_DARK),
     ]
     for i, (label, value, note, bg, fg) in enumerate(stats):
         add_stat_card(s, 1.12 + i * 4.5, 2.92, 4.25, 3.75, label, value, note, label_bg=bg, label_fg=fg)
-    add_callout(s, "A* là mốc tối ưu để tính gap cho mọi thuật toán khác.")
+    add_callout(s, "A* là baseline chuẩn để tính optimality gap (16room_000[0]: 1.093 expanded, cost 92,01).")
     add_notes(s, "Trương Minh Sơn · 4:40–5:35 · Kết quả A*: 70/70, scenario 0: 1.093 expanded / 92,01.")
 
     # 10 — A* conclusion
     s = new_slide(prs, "Kết luận phần A*", speaker=SPEAKERS["son"])
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Kết luận A*", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              bullets=[
-                 "Tối ưu, dễ cài, dễ diễn giải; **reference gap**.",
-                 "Đơn giản, tổng quát; expanded nhiều hơn JPS.",
-                 "Chọn A* khi cần giải chắc chắn, dễ kiểm chứng.",
+                 "Tối ưu, dễ cài đặt, làm **chuẩn tính optimality gap**.",
+                 "Tổng quát và dễ kiểm chứng, nhưng expanded nhiều hơn JPS.",
+                 "Phù hợp khi cần đảm bảo tối ưu tuyệt đối.",
                  "Tiếp theo: nếu cho phép **any-angle**?",
              ], body_size=20)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Bản đồ minh họa", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
@@ -641,8 +641,8 @@ def main():
                  "Hai endpoint free; mọi ô đi qua/chạm phải free.",
                  "Chạm góc obstacle → **LOS false**.",
                  "Giao điểm 4 ô free → hợp lệ.",
-                 "3×3: √2 bị loại; cost 2,0 hợp lệ; **không phải bug**.",
-             ], body_size=19.5)
+                 "3×3: s=(1,0), g=(0,1), obs=(0,0) → **√2 bị loại**, cost 2,0 hợp lệ.",
+             ], body_size=19.0)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Phản ví dụ 3×3", label_bg=LIGHT_RED, label_fg=RED_DARK,
              image=ASSETS / "los_board.png", image_fit=(4.4, 4.4),
              caption="Cùng no-corner-cutting: đường √2 không hợp lệ.")
@@ -658,10 +658,10 @@ def main():
     # 14 — Theta results
     s = new_slide(prs, "Theta* — lợi ích và cái giá", speaker=SPEAKERS["minh"])
     stats = [
-        ("Path ngắn hơn", "60/70", "scenario", LIGHT_GREEN, GREEN_DARK),
+        ("Path ngắn hơn", "60/70", "10 hòa · 0 dài hơn", LIGHT_GREEN, GREEN_DARK),
         ("Median gap", "−4,53%", "so với A*", LIGHT_BLUE, BLUE_DARK),
         ("Runtime vs A*", "4,4–5,5×", "chậm hơn", LIGHT_YELLOW, ORANGE_DARK),
-        ("LOS calls", "4.608", "scenario 0", LIGHT_RED, RED_DARK),
+        ("LOS calls", "4.608", "16room_000[0]", LIGHT_RED, RED_DARK),
     ]
     for i, (label, value, note, bg, fg) in enumerate(stats):
         add_stat_card(s, 1.12 + i * 4.5, 2.92, 4.25, 3.75, label, value, note, label_bg=bg, label_fg=fg)
@@ -679,12 +679,17 @@ def main():
                  "Euclidean admissible; không dùng octile.",
              ], body_size=18.0)
     add_code_card(s, 10.19, 2.82, 8.69, 6.02, "update_vertex", [
+        "# PATH 2 (any-angle shortcut)",
         "if LOS(parent[s], s'):",
-        "    g[s'] = g[parent[s]] + dist(...)",
+        "    c = g[parent[s]] + dist(parent[s], s')",
+        "    if c < g[s']:",
+        "        g[s'], parent[s'] = c, parent[s]",
         "",
-        "if g[s] + dist(s, s') < g[s']:",
-        "    g[s'] = g[s] + dist(...)",
-    ], code_size=17)
+        "# PATH 1 (grid step)",
+        "c = g[s] + dist(s, s')",
+        "if c < g[s']:",
+        "    g[s'], parent[s'] = c, s",
+    ], code_size=16)
     add_callout(s, "Euclidean admissible; octile có thể overestimate any-angle.", size=19)
     add_notes(s, "Lê Quang Minh · 9:45–10:35 · Complexity, LOS cost, validation.")
 
@@ -692,10 +697,10 @@ def main():
     s = new_slide(prs, "Kết luận phần Theta*", speaker=SPEAKERS["minh"])
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Kết luận Theta*", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              bullets=[
-                 "Any-angle ngắn hơn ~**4,5%** median.",
-                 "Trả giá bằng **LOS cost**; không global optimality.",
-                 "Supercover LOS quyết định tính hợp lệ.",
-                 "Phù hợp path mượt; không phù hợp tối ưu lưới chặt.",
+                 "Any-angle path ngắn hơn ~**4,5%** (median).",
+                 "Đánh đổi bằng **LOS cost**; không đảm bảo global optimality.",
+                 "Supercover LOS quyết định tính hợp lệ của path.",
+                 "Phù hợp khi cần path mượt; không tối ưu lưới chặt.",
              ], body_size=20)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Theta* map", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              image=ASSETS / "map_theta_theta.png", image_fit=(4.9, 4.9))
@@ -707,9 +712,9 @@ def main():
     s = new_slide(prs, "JPS — pruning đối xứng", speaker=SPEAKERS["triet"])
     add_card(s, 1.12, 2.95, 8.33, 5.90, label="Symmetry pruning", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              bullets=[
-                 "Nhiều thứ tự bước cho cùng path.",
-                 "**Natural / forced** neighbor; prune phần còn lại.",
-                 "Chỉ mở rộng **jump point**; goal.",
+                 "Nhiều thứ tự bước cho cùng một optimal cost.",
+                 "Chỉ giữ **natural / forced** neighbor; prune phần còn lại.",
+                 "Chỉ mở rộng **jump point** và goal.",
                  "Bước chéo no-corner-cutting: 0 forced neighbor.",
              ], body_size=19.5)
     add_card(s, 10.19, 2.95, 8.69, 5.90, label="JPS map", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
@@ -743,7 +748,7 @@ def main():
     # 20 — JPS results
     s = new_slide(prs, "JPS — ít node hơn, nhanh hơn", speaker=SPEAKERS["triet"])
     add_picture_fit(s, ASSETS / "fig_jps_scaling.png", 3.0, 2.35, 14.0, 6.88)
-    add_callout(s, "JPS nhanh hơn trên mọi scenario, nhưng lợi thế phụ thuộc cấu trúc map.", y=9.35, h=0.95, size=18.5)
+    add_callout(s, "Median expanded: 514,5 vs 51.902,5 (109,4×) · Speedup: 16,63× · p = 3,64×10⁻¹³", y=9.35, h=0.95, size=18.5)
     add_source(s, "Nguồn: results/final/jps_vs_astar.csv · 70 scenario")
     add_notes(s, "Trần Minh Triết · 13:22–14:20 · Median expanded 514,5 vs 51.902,5; speedup 16,63×.")
 
@@ -751,10 +756,10 @@ def main():
     s = new_slide(prs, "Ablation: cache & density", speaker=SPEAKERS["triet"])
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Ablation", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              bullets=[
-                 "Jump cache: scanned cell −**9,8%** room; runtime tăng; p=1,55e-9; mặc định tắt.",
-                 "Density 5–30%: càng dày càng mở rộng nhiều.",
-                 "Density 40%: percolation làm instance dễ hơn.",
-                 "Đọc runtime cùng path length.",
+                 "Jump cache: giảm **9,8%** scanned cell (room) nhưng chạy chậm hơn (p = 1,55×10⁻⁹) → tắt mặc định.",
+                 "Density 5–30%: mật độ tăng → mở rộng nhiều hơn.",
+                 "Density 40%: **percolation** làm path ngắn lại (41,4 → 19,0).",
+                 "Luôn đọc runtime kèm path length.",
              ], body_size=18.5)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Density scaling", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              image=ASSETS / "fig_density_scaling.png", image_fit=(7.8, 3.9),
@@ -782,10 +787,10 @@ def main():
     s = new_slide(prs, "ACO — học đường đi từ pheromone", speaker=SPEAKERS["tuan"])
     add_card(s, 1.12, 2.95, 8.33, 5.90, label="Ant colony", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              bullets=[
-                 "Ant chọn neighbor theo **τ^α · η^β**.",
-                 "Cycle prevention; dead end → fail.",
-                 "Bay hơi; deposit best-so-far.",
-                 "Pheromone thưa + lazy evaporation.",
+                 "Ant chọn neighbor theo xác suất ∝ **τ^α · η^β**.",
+                 "Chống chu trình (cycle); gặp ngõ cụt → fail.",
+                 "Bay hơi và deposit theo best-so-far path.",
+                 "Bảng pheromone thưa + lazy evaporation.",
              ], body_size=19.5)
     add_card(s, 10.19, 2.95, 8.69, 5.90, label="ACO map", label_bg=LIGHT_RED, label_fg=RED_DARK,
              image=ASSETS / "map_aco.png", image_fit=(4.4, 4.4))
@@ -796,9 +801,9 @@ def main():
     s = new_slide(prs, "ACO naive & ý nghĩa hội tụ", speaker=SPEAKERS["tuan"])
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Naive & complexity", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              bullets=[
-                 "**η = 1/(1+d)**: d hàng trăm → weight gần phẳng.",
+                 "**η = 1/(1+d)**: d hàng trăm → trọng số gần phẳng.",
                  "**O(n_ants · L)** mỗi vòng.",
-                 "Hội tụ = best-so-far giảm theo vòng.",
+                 "Hội tụ = best-so-far cost giảm qua các vòng.",
                  "Median/IQR nhiều seed; **không chứng minh optimum**.",
              ], body_size=19.5)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="Naive heuristic", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK)
@@ -835,11 +840,12 @@ def main():
     add_picture_fit(s, ASSETS / "fig_aco_quality.png", 1.12, 2.78, 11.20, 5.50)
     add_card(s, 12.72, 2.78, 6.15, 5.50, label="Key numbers", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              bullets=[
-                 "Naive: **1,4%** success; 0% maze.",
-                 "Informed β=8: **98,6%** success.",
+                 "Naive: **1,4%** success (0% maze).",
+                 "Octile β=8: **19,7%** success.",
+                 "Dijkstra β=8: **98,6%** (gap **0,24%**).",
                  "Room 100%, maze 96,7%.",
-                 "Median gap **0,24%**.",
-             ], body_size=18.5)
+                 "Fail duy nhất: **maze512-1-0[9]** (opt 4.288 > step_limit 4.160).",
+             ], body_size=17.0)
     add_callout(s, "Informed là hybrid; kết quả chính thức dùng β=8, 30 seed, 500 ms.")
     add_source(s, "Nguồn: main.csv + aco_informed_*; informed β=8")
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 19:22–20:10 · Naive 1,4% vs informed 98,6%; gap 0,24%.")
@@ -847,7 +853,7 @@ def main():
     # 28 — ACO tuning
     s = new_slide(prs, "Tuning β — tham số chi phối", speaker=SPEAKERS["tuan"])
     add_picture_fit(s, ASSETS / "fig_aco_beta_sweep.png", 3.0, 2.35, 14.0, 6.88)
-    add_callout(s, "β=1: 31,7% success / gap 0,847 · β=8: 100% / 0,0005 (TUNE).", y=9.35, h=0.95, size=18.5)
+    add_callout(s, "β=1: 31,7% / gap 0,847 · β=8: 100% / 0,0005 (TUNE) · α, ρ, n_ants đều giữ 78,3%.", y=9.35, h=0.95, size=18.0)
     add_source(s, "Nguồn: results/final/aco_sweep_beta.csv · TUNE")
     add_notes(s, "Nguyễn Hoàng Quốc Tuấn · 20:10–20:45 · β là tham số chi phối; α/ρ/n_ants ít hơn.")
 
@@ -867,10 +873,10 @@ def main():
     s = new_slide(prs, "Kết luận phần ACO", speaker=SPEAKERS["tuan"])
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Kết luận ACO", label_bg=LIGHT_RED, label_fg=RED_DARK,
              bullets=[
-                 "Pure ACO không cạnh tranh; informed chỉ mạnh với potential.",
-                 "Heuristic information + budget quyết định.",
-                 "No Free Lunch: kết luận theo bài toán/metric.",
-                 "Informed là **hybrid**, không phải pure ACO.",
+                 "Pure ACO thất bại (1,4%); bản informed cần exact potential.",
+                 "Heuristic scale và budget quyết định chất lượng.",
+                 "No Free Lunch: kết luận theo map family / metric.",
+                 "Informed là **hybrid A*–ACO**, không phải pure ACO.",
              ], body_size=19.0)
     add_card(s, 10.19, 2.82, 8.69, 6.02, label="ACO map", label_bg=LIGHT_YELLOW, label_fg=ORANGE_DARK,
              image=ASSETS / "map_aco.png", image_fit=(4.9, 4.9))
@@ -883,10 +889,10 @@ def main():
     add_picture_fit(s, ASSETS / "fig_main_runtime_expanded.png", 1.12, 2.68, 11.25, 5.55)
     add_card(s, 12.80, 2.68, 6.07, 5.55, label="Điểm chính", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              bullets=[
-                 "A*/JPS tối ưu; JPS nhanh hơn nhưng geometry-dependent.",
-                 "Theta* any-angle ngắn hơn, trả giá LOS.",
-                 "ACO pure yếu; informed β=8: **98,6%**, gap **0,24%**.",
-                 "Đo: cost, gap, runtime, expanded/evaluations, success, memory.",
+                 "A*/JPS tối ưu 70/70; JPS nhanh hơn (**16,63×**) nhưng phụ thuộc map geometry.",
+                 "Theta* ngắn hơn ~4,5%, đánh đổi chi phí LOS.",
+                 "Pure ACO yếu (1,4%); informed β=8 đạt **98,6%**, gap **0,24%**.",
+                 "Cần đo đủ: cost, gap, runtime, expanded/evals, success, memory.",
              ], body_size=17.0)
     add_callout(s, "Không có thuật toán nào thắng mọi nơi.", size=20)
     add_source(s, "Hình: main.csv (không gồm ACO) · ACO: aco_informed_dijkstra_beta8.csv")
@@ -896,11 +902,11 @@ def main():
     s = new_slide(prs, "Giới hạn & hướng phát triển", speaker=SPEAKERS["minh_final"])
     add_card(s, 1.12, 2.82, 8.68, 5.90, label="Giới hạn", label_bg=LIGHT_RED, label_fg=RED_DARK,
              bullets=[
-                 "10 scenario mỗi map; một máy; Python.",
-                 "ACO budget 500 ms; convergence 10 seed.",
-                 "Theta* không có exact any-angle reference.",
-                 "Chưa làm phần mở rộng 3D SPSO.",
-             ], body_size=19.5)
+                 "10 scenario/map; một máy; Python thuần.",
+                 "ACO budget 500 ms; step_limit 4.160 < opt maze512-1-0[9] (4.288).",
+                 "Theta* chưa có exact any-angle reference.",
+                 "Chưa triển khai phần mở rộng 3D SPSO.",
+             ], body_size=18.5)
     add_card(s, 10.18, 2.82, 8.69, 5.90, label="Hướng phát triển", label_bg=LIGHT_GREEN, label_fg=GREEN_DARK,
              bullets=[
                  "Thêm GA/PSO; benchmark lớn hơn.",
