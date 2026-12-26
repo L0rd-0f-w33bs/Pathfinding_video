@@ -271,7 +271,11 @@ def add_callout(slide, text, *, y=9.06, h=1.04, size=19.5):
 
 
 def add_lower_third(slide, speaker: str):
-    add_text(slide, 1.12, 10.68, 9.0, 0.3, speaker, size=13.5, color=GRAY_LIGHT)
+    add_text(
+        slide, 1.12, 10.62, 12.0, 0.36,
+        f"Trình bày: {speaker}", size=14.5, color=GRAY_LIGHT,
+        anchor=MSO_ANCHOR.MIDDLE
+    )
 
 
 def add_section_tag(slide, text):
@@ -329,6 +333,8 @@ def new_slide(prs, title=None, *, speaker=None, section=None, header=True, title
         add_header(slide, page, title, title_size=title_size)
     if section:
         add_section_tag(slide, section)
+    if speaker:
+        add_lower_third(slide, speaker)
     return slide
 
 
@@ -432,6 +438,16 @@ def build_agenda(prs):
     return slide
 
 
+SECTION_SPEAKERS = {
+    1: "Trương Minh Sơn",
+    2: "Trương Minh Sơn",
+    3: "Lê Quang Minh",
+    4: "Trần Minh Triết",
+    5: "Nguyễn Hoàng Quốc Tuấn",
+    6: "Lê Quang Minh",
+}
+
+
 def build_section(prs, number, title, subtitle, active):
     global CURRENT_THEME
     slide = prs.slides.add_slide(prs.slide_layouts[6])
@@ -457,6 +473,12 @@ def build_section(prs, number, title, subtitle, active):
         slide, 8.11, 5.58, 10.42, 0.95, subtitle,
         size=22.5, color=GRAY, align=PP_ALIGN.LEFT
     )
+    if number in SECTION_SPEAKERS:
+        add_text(
+            slide, 8.11, 6.72, 10.42, 0.50,
+            f"Trình bày: {SECTION_SPEAKERS[number]}",
+            size=20, color=fg, bold=True, font=FONT_BOLD, align=PP_ALIGN.LEFT
+        )
     for i in range(6):
         color = fg if i + 1 == active else RGBColor(0xE5, 0xE5, 0xE5)
         add_rect(slide, 8.12 + i * 1.15, 9.52, 1.00, 0.15, fill=color, line=None)
@@ -492,7 +514,7 @@ def main():
     build_section(prs, 1, "Đặt vấn đề", "Bài toán, benchmark và bốn thuật toán so sánh.", 1)
 
     # 02 — Hook
-    s = new_slide(prs, "Cùng một bản đồ, bốn cách tìm đường", speaker=SPEAKERS["son"])
+    s = new_slide(prs, "Cùng một bản đồ, bốn cách tìm đường", speaker="Trương Minh Sơn — Đặt vấn đề")
     for i, (label, img_name, bg, fg) in enumerate([
         ("A*", "map_astar.png", LIGHT_GREEN, GREEN_DARK),
         ("Theta*", "map_theta_theta.png", LIGHT_BLUE, BLUE_DARK),
@@ -505,7 +527,7 @@ def main():
     add_notes(s, "Trương Minh Sơn · 0:15–0:40 · Hook: cùng bản đồ, 4 thuật toán, 3 câu hỏi.")
 
     # 03 — Problem
-    s = new_slide(prs, "Bài toán tìm đường trên lưới", speaker=SPEAKERS["son"])
+    s = new_slide(prs, "Bài toán tìm đường trên lưới", speaker="Trương Minh Sơn — Đặt vấn đề")
     add_card(s, 1.12, 2.82, 8.33, 6.02, label="Phát biểu", label_bg=LIGHT_BLUE, label_fg=BLUE_DARK,
              bullets=[
                  "Lưới **8-connected**: free/obstacle, start, goal.",
@@ -520,7 +542,7 @@ def main():
     add_notes(s, "Trương Minh Sơn · 0:40–1:25 · Bài toán, movement model và ràng buộc no-corner-cutting.")
 
     # 04 — Benchmark
-    s = new_slide(prs, "Benchmark & metric", speaker=SPEAKERS["son"])
+    s = new_slide(prs, "Benchmark & metric", speaker="Trương Minh Sơn — Đặt vấn đề")
     cards = [
         ("Dữ liệu", ["MovingAI: **7 map** 512×512.", "4 room + 3 maze.", "**70 scenario** (10/map)."], LIGHT_BLUE, BLUE_DARK),
         ("Protocol", ["A*/Theta*/JPS: 1 run/scenario.", "ACO: **30 seed**, budget 500 ms.", "Median + IQR; kiểm định paired."], LIGHT_YELLOW, ORANGE_DARK),
